@@ -1,6 +1,6 @@
 # MABE — Website chụp ảnh catalog và lookbook
 
-Website Next.js (App Router, TypeScript), xuất ra HTML tĩnh: chạy `npm run build` là có thư mục `out/` để đưa lên bất kỳ hosting tĩnh nào. Không có form, không có máy chủ, không gửi dữ liệu đi đâu.
+Website Next.js (App Router, TypeScript), xuất ra HTML tĩnh: chạy `npm run build` là có thư mục `out/` để đưa lên bất kỳ hosting tĩnh nào. Không có máy chủ và không lưu dữ liệu: form ở trang Liên hệ chỉ soạn sẵn nội dung rồi mở email hoặc Zalo của người dùng.
 
 ## Cài đặt và chạy
 

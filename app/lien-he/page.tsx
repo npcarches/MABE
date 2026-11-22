@@ -4,6 +4,7 @@ import { useI18n } from "@/i18n/i18n-provider";
 import { EMAIL, INSTAGRAM, PEOPLE } from "@/data/contact";
 import { PageHead } from "@/components/page-head";
 import { CopyEmail } from "@/components/copy-email";
+import { ContactForm } from "@/components/contact-form";
 
 export default function ContactPage() {
   const { m } = useI18n();
@@ -55,6 +56,16 @@ export default function ContactPage() {
             <p className="muted">{c.emailSub}</p>
             <CopyEmail email={EMAIL} />
           </div>
+        </div>
+      </section>
+
+      <section className="block soft">
+        <div className="wrap form-grid">
+          <div>
+            <h2>{c.form.heading}</h2>
+            <p className="muted">{c.form.sub}</p>
+          </div>
+          <ContactForm />
         </div>
       </section>
     </>

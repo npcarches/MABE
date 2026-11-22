@@ -49,9 +49,16 @@ export const en: Messages = {
     "look-lrc-12": "Beige dress on a wooden staircase, lookbook photo",
     "look-em-15": "Black flared dress, lookbook photo",
     "look-lrc-17": "Small-floral dress against a cream wall, lookbook photo",
-    "cat-xanh-nhat": "Light blue box set, packaging catalog photo",
-    "cat-hop-hong": "Pink box with a drawer, packaging catalog photo",
-    "cat-tui-pema": "Navy paper bag with yellow handles, packaging catalog photo"
+    "look-em-13": "Cream long dress in a bright room, lookbook photo",
+    "look-em-2": "Light brown ruched dress on a white backdrop, lookbook photo",
+    "look-em-10": "Black halter dress against a cream wall, lookbook photo",
+    "look-em-18": "Pink halter dress on a beige backdrop, lookbook photo",
+    "look-em-4": "Black lace dress against a brown backdrop, lookbook photo",
+    "lb-1-5": "Long black dress against a cream wall holding a straw bag, lookbook photo",
+    "lb-2-4": "Cream floral dress seen from behind beside pink orchids, lookbook photo",
+    "tr-4-1": "Black sneaker with mint accents on a white background, catalog photo",
+    "tr-3-1": "Brown Adidas Stadt sneaker on a blue box, catalog photo",
+    "tr-5-1": "Navy sneaker on a white background, catalog photo",
   },
   "home": {
     "title": "MABE | Lookbook and catalog photography",
@@ -65,7 +72,7 @@ export const en: Messages = {
         "50% deposit, pay the rest after approval"
       ]
     },
-    "lookbookCaption": "Lookbook photos shot by MABE.",
+    "lookbookCaption": "Photos shot by MABE.",
     "services": {
       "heading": "Two services for two stages of your brand.",
       "sub": "Each package price is listed below, no need to wait for a quote.",
@@ -113,7 +120,7 @@ export const en: Messages = {
     },
     "gallery": {
       "heading": "Samples: same lighting, same ratio, one standard.",
-      "sub": "The whole lookbook is consistent in lighting and color tone. Every photo is named after its look.",
+      "sub": "Different models and outfits, ordered from light backgrounds to dark so the eye reads them as one.",
       "cta": "View projects and partners"
     },
     "prices": {
@@ -168,8 +175,6 @@ export const en: Messages = {
     "title": "Projects and partners | MABE",
     "heading": "Projects and partners",
     "lead": "The lookbook and catalog sets MABE has shot, and the brands we have worked with.",
-    "sampleBold": "Sample content.",
-    "sampleNote": "Projects, brand names and logos on this page only illustrate the layout. When MABE has real projects, replace them with real photos, names and logos (remember to ask partners for permission).",
     "featured": "Featured projects",
     "filterLabel": "Filter projects",
     "partnersHeading": "Partners and brands we have worked with.",
@@ -300,7 +305,31 @@ export const en: Messages = {
     "copy": "Copy email",
     "send": "Send mail",
     "copied": "Email copied.",
-    "copyFailed": "Could not copy. Please select and copy it manually."
+    "copyFailed": "Could not copy. Please select and copy it manually.",
+    "form": {
+      "heading": "Send a shoot request",
+      "sub": "Fill in the basics so MABE can quote and schedule. This site does not store or send anything: the buttons below open your email or Zalo with the message already written.",
+      "name": "Full name",
+      "phone": "Phone or Zalo",
+      "brand": "Brand",
+      "service": "Service",
+      "serviceLook": "Lookbook shoot",
+      "serviceCat": "Product catalog shoot",
+      "serviceOther": "Other or not sure yet",
+      "qty": "Quantity (looks or SKUs)",
+      "date": "Preferred shoot date",
+      "message": "Notes",
+      "messagePh": "Concept, location, deadline, reference links…",
+      "optional": "Optional",
+      "sendEmail": "Send by email",
+      "sendZalo": "Send on Zalo",
+      "copyText": "Copy message",
+      "copied": "Message copied.",
+      "zaloCopied": "Message copied. Paste it into Zalo.",
+      "copyFailed": "Could not copy. Please select and copy it manually.",
+      "subject": "Shoot request",
+      "greeting": "Hello MABE, I would like to book a shoot."
+    }
   },
   "projects": {
     "vay-cham-bi-nau-va-vay-den-dai": {

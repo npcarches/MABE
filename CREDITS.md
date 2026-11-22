@@ -4,4 +4,4 @@
 
 ## Phông chữ
 
-- **Be Vietnam Pro** (nội dung trang) và **Montserrat** (chữ trong logo), giấy phép SIL Open Font License. Phông Be Vietnam Pro nằm trong `src/fonts/`, giấy phép kèm theo trong cùng thư mục và `public/logo/`.
+- **Fraunces** (tiêu đề), **Be Vietnam Pro** (nội dung trang) và **Montserrat** (chữ trong logo), giấy phép SIL Open Font License. Phông Fraunces và Be Vietnam Pro nằm trong `src/fonts/`, giấy phép kèm theo trong cùng thư mục và `public/logo/`.

@@ -5,27 +5,16 @@ import { useI18n } from "@/i18n/i18n-provider";
 import { href } from "@/data/routes";
 import { PACKAGES } from "@/data/pricing";
 import { Img } from "@/components/img";
+import { PartnerLogos } from "@/components/partner-logos";
 import { LegacyHashRedirect } from "@/components/legacy-hash-redirect";
 
-/** Hero mosaic: two columns of [image key, tall?]. Alt text comes from the messages (alt.*). */
-const MOSAIC = [
-  [["lb-1-1", true], ["lb-2-2", false]],
-  [["lb-3-3", false], ["lb-4-1", true]],
-] as const;
-
-const GALLERY = ["lb-1-1", "lb-1-2", "lb-2-1", "lb-2-2", "lb-3-1", "lb-3-2", "lb-4-1", "lb-4-2", "lb-1-3", "lb-2-3", "lb-3-4", "lb-4-3"] as const;
+/** People only, ordered by background tone, white to dark, so the wall reads as one gradient. */
+const GALLERY = ["look-em-13", "look-em-2", "look-em-15", "look-em-10", "lb-2-1", "lb-2-4", "lb-1-5", "lb-1-1", "look-em-18", "lb-4-1", "lb-3-1", "look-em-4"] as const;
 
 const SERVICE_STRIPS = {
   look: ["look-lrc-12", "look-em-15", "look-lrc-17"],
-  cat: ["cat-xanh-nhat", "cat-hop-hong", "cat-tui-pema"],
+  cat: ["tr-4-1", "tr-3-1", "tr-5-1"],
 } as const;
-
-const TEASERS = [
-  { key: "lookStandard", pkg: PACKAGES.look.standard, service: "look" },
-  { key: "lookAdvanced", pkg: PACKAGES.look.advanced, service: "look" },
-  { key: "catStandard", pkg: PACKAGES.cat.standard, service: "cat" },
-  { key: "catAdvanced", pkg: PACKAGES.cat.advanced, service: "cat" },
-] as const;
 
 export default function HomePage() {
   const { m, vnd } = useI18n();
@@ -37,78 +26,46 @@ export default function HomePage() {
       <title>{h.title}</title>
       <LegacyHashRedirect />
       <section className="hero">
-        <div className="wrap hero-grid">
-          <div>
+        <div className="mosaic">
+          <div className="tile text">
             <h1>{h.hero.heading}</h1>
-            <p className="lead">{h.hero.lead}</p>
-            <div className="cta-row">
-              <Link className="btn" href={href("bang-gia")}>
-                {m.common.viewPricing}
-              </Link>
-              <Link className="btn line" href={href("lien-he")}>
-                {m.common.bookShoot}
-              </Link>
+            <div>
+              <p className="lead">{h.hero.lead}</p>
+              <div className="cta-row">
+                <Link className="btn" href={href("bang-gia")}>
+                  {m.common.viewPricing}
+                </Link>
+                <Link className="btn line" href={href("lien-he")}>
+                  {m.common.bookShoot}
+                </Link>
+              </div>
             </div>
-            <ul className="perks">
-              {h.hero.perks.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
           </div>
-          <div>
-            <div className="mosaic">
-              {MOSAIC.map((col, i) => (
-                <div className="col" key={i}>
-                  {col.map(([k, tall]) => (
-                    <div className={tall ? "ph tall" : "ph"} key={k}>
-                      <Img k={k} alt={m.alt[k]} sizes="(max-width: 960px) 50vw, 300px" />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-            <p className="tagline">{h.lookbookCaption}</p>
-          </div>
+          <figure className="tile t1">
+            <Img k="lb-1-1" alt={m.alt["lb-1-1"]} sizes="(max-width: 960px) 50vw, 240px" />
+          </figure>
+          <figure className="tile t2">
+            <Img k="cp-gemgarden-1" sizes="(max-width: 960px) 100vw, 480px" />
+            <figcaption className="tile-label">Gemgarden · {m.common.catalog}</figcaption>
+          </figure>
+          <figure className="tile t3">
+            <Img k="lb-3-1" alt={m.alt["lb-3-1"]} sizes="(max-width: 960px) 50vw, 240px" />
+          </figure>
+          <figure className="tile t4">
+            <Img k="tr-1-1" sizes="(max-width: 960px) 50vw, 240px" />
+          </figure>
+          <figure className="tile t5">
+            <Img k="lb-2-1" alt={m.alt["lb-2-1"]} sizes="(max-width: 960px) 50vw, 240px" />
+            <figcaption className="tile-label">Em Tấm · {m.common.lookbook}</figcaption>
+          </figure>
         </div>
-      </section>
-
-      <section className="block soft">
-        <div className="wrap">
-          <div className="sec-head">
-            <h2>{h.services.heading}</h2>
-            <p className="muted">{h.services.sub}</p>
-          </div>
-          <div className="svc-grid">
-            {(["look", "cat"] as const).map((s) => {
-              const svc = h.services[s];
-              return (
-                <article className="svc" key={s}>
-                  <div className="strip">
-                    {SERVICE_STRIPS[s].map((k) => (
-                      <div className="ph" key={k}>
-                        <Img k={k} alt={m.alt[k]} sizes="(max-width: 960px) 33vw, 200px" lazy />
-                      </div>
-                    ))}
-                  </div>
-                  <h3>{svc.title}</h3>
-                  <p className="muted">{svc.body}</p>
-                  <ul>
-                    {svc.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                  <div className="row">
-                    <span className="from">
-                      {m.common.from} <b>{vnd(PACKAGES[s].standard.price)}</b> {perUnit[s]}
-                    </span>
-                    <Link className="btn line small" href={href("bang-gia")}>
-                      {svc.cta}
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+        <div className="wrap hero-meta">
+          <ul className="perks">
+            {h.hero.perks.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          <p className="tagline">{h.lookbookCaption}</p>
         </div>
       </section>
 
@@ -153,25 +110,9 @@ export default function HomePage() {
       <section className="block">
         <div className="wrap">
           <div className="sec-head">
-            <h2>{h.prices.heading}</h2>
-            <p className="muted">{h.prices.sub}</p>
+            <h2>{m.projectsPage.partnersHeading}</h2>
           </div>
-          <div className="teaser">
-            {TEASERS.map((z) => (
-              <div className="tz" key={z.key}>
-                <small>{h.prices[z.key].label}</small>
-                <div className="p">
-                  {vnd(z.pkg.price)} <span>{perUnit[z.service]}</span>
-                </div>
-                <p>{h.prices[z.key].text}</p>
-              </div>
-            ))}
-          </div>
-          <p style={{ marginTop: 24 }}>
-            <Link className="btn" href={href("bang-gia")}>
-              {h.prices.cta}
-            </Link>
-          </p>
+          <PartnerLogos />
         </div>
       </section>
 
@@ -211,6 +152,46 @@ export default function HomePage() {
                 {m.common.viewPricing}
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="block ink">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2>{h.services.heading}</h2>
+            <p className="muted">{h.services.sub}</p>
+          </div>
+          <div className="svc-grid">
+            {(["look", "cat"] as const).map((s) => {
+              const svc = h.services[s];
+              return (
+                <article className="svc" key={s}>
+                  <div className="strip">
+                    {SERVICE_STRIPS[s].map((k) => (
+                      <div className="ph" key={k}>
+                        <Img k={k} alt={m.alt[k]} sizes="(max-width: 960px) 33vw, 200px" lazy />
+                      </div>
+                    ))}
+                  </div>
+                  <h3>{svc.title}</h3>
+                  <p className="muted">{svc.body}</p>
+                  <ul>
+                    {svc.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                  <div className="row">
+                    <span className="from">
+                      {m.common.from} <b>{vnd(PACKAGES[s].standard.price)}</b> {perUnit[s]}
+                    </span>
+                    <Link className="btn line small" href={href("bang-gia")}>
+                      {svc.cta}
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

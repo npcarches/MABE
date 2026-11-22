@@ -48,9 +48,16 @@ export const vi = {
     "look-lrc-12": "Váy be trên cầu thang gỗ, ảnh lookbook",
     "look-em-15": "Váy đen dáng xòe, ảnh lookbook",
     "look-lrc-17": "Váy hoa nhí trước tường kem, ảnh lookbook",
-    "cat-xanh-nhat": "Bộ hộp xanh nhạt, ảnh catalog bao bì",
-    "cat-hop-hong": "Hộp hồng có ngăn kéo, ảnh catalog bao bì",
-    "cat-tui-pema": "Túi giấy xanh navy quai vàng, ảnh catalog bao bì"
+    "look-em-13": "Váy kem dáng dài trong căn phòng sáng, ảnh lookbook",
+    "look-em-2": "Váy nâu nhạt nhún thân trên phông trắng, ảnh lookbook",
+    "look-em-10": "Đầm đen cổ yếm trước tường kem, ảnh lookbook",
+    "look-em-18": "Váy hồng cổ yếm trên phông be, ảnh lookbook",
+    "look-em-4": "Đầm đen ren trước phông nâu, ảnh lookbook",
+    "lb-1-5": "Đầm đen dài tựa tường kem, tay cầm túi cói, ảnh lookbook",
+    "lb-2-4": "Váy hoa kem nhìn từ phía sau, bên cạnh hoa lan hồng, ảnh lookbook",
+    "tr-4-1": "Giày thể thao đen phối xanh mint trên nền trắng, ảnh catalog",
+    "tr-3-1": "Giày Adidas Stadt nâu trên hộp xanh, ảnh catalog",
+    "tr-5-1": "Giày thể thao xanh navy trên nền trắng, ảnh catalog",
   },
   "home": {
     "title": "MABE | Chụp ảnh lookbook và catalog",
@@ -64,7 +71,7 @@ export const vi = {
         "Cọc 50%, nghiệm thu xong mới trả nốt"
       ]
     },
-    "lookbookCaption": "Ảnh lookbook do MABE thực hiện.",
+    "lookbookCaption": "Ảnh do MABE thực hiện.",
     "services": {
       "heading": "Hai dịch vụ cho hai giai đoạn của thương hiệu.",
       "sub": "Giá từng gói được ghi rõ ngay bên dưới, không cần chờ báo giá.",
@@ -112,7 +119,7 @@ export const vi = {
     },
     "gallery": {
       "heading": "Ảnh mẫu: cùng ánh sáng, cùng tỷ lệ, cùng một chuẩn.",
-      "sub": "Cả bộ lookbook đồng nhất về ánh sáng và tone màu. Mỗi ảnh được đặt tên theo từng look.",
+      "sub": "Nhiều mẫu, nhiều trang phục, xếp từ nền sáng đến nền tối để mắt đọc liền mạch.",
       "cta": "Xem dự án và đối tác"
     },
     "prices": {
@@ -167,8 +174,6 @@ export const vi = {
     "title": "Dự án và đối tác | MABE",
     "heading": "Dự án và đối tác",
     "lead": "Những bộ ảnh lookbook và catalog MABE thực hiện, cùng các thương hiệu đã đồng hành.",
-    "sampleBold": "Nội dung mẫu.",
-    "sampleNote": "Dự án, tên thương hiệu và logo ở trang này chỉ để minh họa bố cục. Khi MABE có dự án thật, thay bằng ảnh, tên và logo thật (nhớ xin phép đối tác).",
     "featured": "Dự án tiêu biểu",
     "filterLabel": "Lọc dự án",
     "partnersHeading": "Đối tác và thương hiệu đã đồng hành.",
@@ -299,7 +304,31 @@ export const vi = {
     "copy": "Sao chép email",
     "send": "Gửi mail",
     "copied": "Đã sao chép email.",
-    "copyFailed": "Không sao chép được, bạn hãy chọn và sao chép thủ công."
+    "copyFailed": "Không sao chép được, bạn hãy chọn và sao chép thủ công.",
+    "form": {
+      "heading": "Gửi yêu cầu chụp",
+      "sub": "Điền thông tin cơ bản để MABE báo giá và xếp lịch. Trang web không lưu hay gửi dữ liệu: các nút bên dưới mở email hoặc Zalo với nội dung đã soạn sẵn.",
+      "name": "Họ tên",
+      "phone": "Số điện thoại hoặc Zalo",
+      "brand": "Thương hiệu",
+      "service": "Dịch vụ",
+      "serviceLook": "Chụp lookbook",
+      "serviceCat": "Chụp catalog sản phẩm",
+      "serviceOther": "Khác hoặc chưa rõ",
+      "qty": "Số lượng (look hoặc SKU)",
+      "date": "Ngày dự kiến chụp",
+      "message": "Ghi chú",
+      "messagePh": "Concept, địa điểm, deadline, link tham khảo…",
+      "optional": "Không bắt buộc",
+      "sendEmail": "Gửi qua email",
+      "sendZalo": "Gửi qua Zalo",
+      "copyText": "Sao chép nội dung",
+      "copied": "Đã sao chép nội dung.",
+      "zaloCopied": "Đã sao chép nội dung, hãy dán vào Zalo.",
+      "copyFailed": "Không sao chép được, bạn hãy chọn và sao chép thủ công.",
+      "subject": "Đặt lịch chụp",
+      "greeting": "Xin chào MABE, mình muốn đặt lịch chụp."
+    }
   },
   "projects": {
     "vay-cham-bi-nau-va-vay-den-dai": {

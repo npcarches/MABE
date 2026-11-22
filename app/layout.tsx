@@ -19,6 +19,15 @@ const beVietnam = localFont({
   variable: "--font-be-vietnam",
 });
 
+const fraunces = localFont({
+  src: [
+    { path: "../src/fonts/Fraunces.ttf", weight: "100 900", style: "normal" },
+    { path: "../src/fonts/Fraunces-Italic.ttf", weight: "100 900", style: "italic" },
+  ],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+
 // No `title` here: each page renders its own translated <title> (see PageHead and app/page.tsx).
 // Search engines read the static HTML, which is Vietnamese.
 export const metadata: Metadata = {
@@ -29,6 +38,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  colorScheme: "light",
 };
 
 // Runs before first paint: hides the page while a stored English choice is applied (see .i18n-pending).
@@ -36,7 +46,7 @@ const prePaint = `try{if(localStorage.getItem(${JSON.stringify(LANG_STORAGE_KEY)
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={beVietnam.variable} suppressHydrationWarning>
+    <html lang="vi" className={`${beVietnam.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: prePaint }} />
       </head>

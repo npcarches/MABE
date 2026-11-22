@@ -2,25 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/i18n-provider";
+import { copyText } from "./clipboard";
 
 /** How long the status message stays visible. */
 const NOTE_MS = 3000;
-
-/** Copy for browsers without the async Clipboard API (or when it is blocked). */
-function fallbackCopy(text: string): boolean {
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  let ok = false;
-  try {
-    ok = document.execCommand("copy");
-  } catch {}
-  document.body.removeChild(ta);
-  return ok;
-}
 
 /** Email row with "copy" and "send" buttons plus a live status message. */
 export function CopyEmail({ email }: { email: string }) {
@@ -36,13 +21,7 @@ export function CopyEmail({ email }: { email: string }) {
   }, [note]);
 
   const copy = async () => {
-    let ok = true;
-    try {
-      // Throws when the Clipboard API is missing or blocked.
-      await navigator.clipboard.writeText(email);
-    } catch {
-      ok = fallbackCopy(email);
-    }
+    const ok = await copyText(email);
     setNote((prev) => ({ ok, n: (prev?.n ?? 0) + 1 }));
   };
 
