@@ -307,7 +307,7 @@ export const vi = {
     "copyFailed": "Không sao chép được, bạn hãy chọn và sao chép thủ công.",
     "form": {
       "heading": "Gửi yêu cầu chụp",
-      "sub": "Điền thông tin cơ bản để MABE báo giá và xếp lịch. Trang web không lưu hay gửi dữ liệu: các nút bên dưới mở email hoặc Zalo với nội dung đã soạn sẵn.",
+      "sub": "Điền thông tin cơ bản để MABE báo giá và xếp lịch. MABE nhận yêu cầu qua email và phản hồi qua số điện thoại bạn để lại.",
       "name": "Họ tên",
       "phone": "Số điện thoại hoặc Zalo",
       "brand": "Thương hiệu",
@@ -320,13 +320,15 @@ export const vi = {
       "message": "Ghi chú",
       "messagePh": "Concept, địa điểm, deadline, link tham khảo…",
       "optional": "Không bắt buộc",
-      "sendEmail": "Gửi qua email",
+      "send": "Gửi yêu cầu",
+      "sending": "Đang gửi…",
+      "sent": "Đã gửi yêu cầu. MABE sẽ phản hồi bạn sớm.",
+      "sendFailed": "Chưa gửi được. Bạn hãy thử lại hoặc nhắn trực tiếp qua Zalo hoặc email.",
       "sendZalo": "Gửi qua Zalo",
       "copyText": "Sao chép nội dung",
       "copied": "Đã sao chép nội dung.",
       "zaloCopied": "Đã sao chép nội dung, hãy dán vào Zalo.",
       "copyFailed": "Không sao chép được, bạn hãy chọn và sao chép thủ công.",
-      "subject": "Đặt lịch chụp",
       "greeting": "Xin chào MABE, mình muốn đặt lịch chụp."
     }
   },

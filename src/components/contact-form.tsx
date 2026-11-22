@@ -2,66 +2,93 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { useI18n } from "@/i18n/i18n-provider";
-import { EMAIL, MAIN_ZALO } from "@/data/contact";
+import { MAIN_ZALO } from "@/data/contact";
 import { copyText } from "./clipboard";
 
 type Service = "look" | "cat" | "other";
+type Status = { kind: "idle" | "sending" } | { kind: "done"; text: string; ok: boolean };
 
 /**
- * Request form with no server: it writes the message, then hands it to the visitor's own email app
- * or Zalo (or the clipboard). Nothing is stored or sent by the site itself.
+ * Request form. "Send request" posts to the Worker at /api/contact (worker/index.ts), which emails
+ * MABE. Zalo and copy remain as alternatives that hand the written message to the visitor.
  */
 export function ContactForm() {
   const { m } = useI18n();
   const f = m.contact.form;
   const formRef = useRef<HTMLFormElement>(null);
-  const [note, setNote] = useState("");
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
 
-  const message = (): string => {
+  const values = () => {
     const d = new FormData(formRef.current ?? undefined);
     const get = (k: string) => String(d.get(k) ?? "").trim();
-    const service = { look: f.serviceLook, cat: f.serviceCat, other: f.serviceOther }[get("service") as Service] ?? "";
+    return {
+      name: get("name"),
+      phone: get("phone"),
+      brand: get("brand"),
+      service: get("service") as Service,
+      qty: get("qty"),
+      date: get("date"),
+      message: get("message"),
+      website: get("website"),
+    };
+  };
+
+  /** The same request written out for Zalo or the clipboard, in the current language. */
+  const message = (): string => {
+    const v = values();
+    const service = { look: f.serviceLook, cat: f.serviceCat, other: f.serviceOther }[v.service] ?? "";
     const rows: [string, string][] = [
-      [f.name, get("name")],
-      [f.phone, get("phone")],
-      [f.brand, get("brand")],
+      [f.name, v.name],
+      [f.phone, v.phone],
+      [f.brand, v.brand],
       [f.service, service],
-      [f.qty, get("qty")],
-      [f.date, get("date")],
-      [f.message, get("message")],
+      [f.qty, v.qty],
+      [f.date, v.date],
+      [f.message, v.message],
     ];
-    return [f.greeting, ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n");
+    return [f.greeting, ...rows.filter(([, val]) => val).map(([k, val]) => `${k}: ${val}`)].join("\n");
   };
 
-  // Browser validation (required fields) runs first; the actions below only fire on a valid form.
+  // Browser validation (required fields) runs first; the Zalo and copy buttons only act on a valid form.
   const valid = () => formRef.current?.reportValidity() ?? false;
+  const done = (ok: boolean, text: string) => setStatus({ kind: "done", ok, text });
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setNote("");
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(message())}`;
-  };
-
-  const copy = async (done: string) => {
-    setNote((await copyText(message())) ? done : f.copyFailed);
+    setStatus({ kind: "sending" });
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values()),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      formRef.current?.reset();
+      done(true, f.sent);
+    } catch {
+      done(false, f.sendFailed);
+    }
   };
 
   const zalo = async () => {
     if (!valid()) return;
-    await copy(f.zaloCopied);
+    const ok = await copyText(message());
+    done(ok, ok ? f.zaloCopied : f.copyFailed);
     window.open(MAIN_ZALO, "_blank", "noopener");
   };
+
+  const sending = status.kind === "sending";
 
   return (
     <form ref={formRef} className="req-form" onSubmit={onSubmit}>
       <div className="form-row">
         <div className="field">
           <label htmlFor="cf-name">{f.name}</label>
-          <input id="cf-name" name="name" type="text" autoComplete="name" required />
+          <input id="cf-name" name="name" type="text" autoComplete="name" maxLength={100} required />
         </div>
         <div className="field">
           <label htmlFor="cf-phone">{f.phone}</label>
-          <input id="cf-phone" name="phone" type="tel" autoComplete="tel" required />
+          <input id="cf-phone" name="phone" type="tel" autoComplete="tel" maxLength={30} required />
         </div>
       </div>
       <div className="form-row">
@@ -69,7 +96,7 @@ export function ContactForm() {
           <label htmlFor="cf-brand">
             {f.brand} <span className="opt">({f.optional})</span>
           </label>
-          <input id="cf-brand" name="brand" type="text" autoComplete="organization" />
+          <input id="cf-brand" name="brand" type="text" autoComplete="organization" maxLength={120} />
         </div>
         <div className="field">
           <label htmlFor="cf-service">{f.service}</label>
@@ -85,7 +112,7 @@ export function ContactForm() {
           <label htmlFor="cf-qty">
             {f.qty} <span className="opt">({f.optional})</span>
           </label>
-          <input id="cf-qty" name="qty" type="number" min="1" inputMode="numeric" />
+          <input id="cf-qty" name="qty" type="number" min="1" max="99999" inputMode="numeric" />
         </div>
         <div className="field">
           <label htmlFor="cf-date">
@@ -98,11 +125,13 @@ export function ContactForm() {
         <label htmlFor="cf-message">
           {f.message} <span className="opt">({f.optional})</span>
         </label>
-        <textarea id="cf-message" name="message" placeholder={f.messagePh} />
+        <textarea id="cf-message" name="message" placeholder={f.messagePh} maxLength={3000} />
       </div>
+      {/* Honeypot: hidden from people, filled in by bots. */}
+      <input className="hp" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="form-actions">
-        <button className="btn" type="submit">
-          {f.sendEmail}
+        <button className="btn" type="submit" disabled={sending}>
+          {sending ? f.sending : f.send}
         </button>
         <button className="btn zalo" type="button" onClick={zalo}>
           {f.sendZalo}
@@ -110,15 +139,17 @@ export function ContactForm() {
         <button
           className="btn line"
           type="button"
-          onClick={() => {
-            if (valid()) copy(f.copied);
+          onClick={async () => {
+            if (!valid()) return;
+            const ok = await copyText(message());
+            done(ok, ok ? f.copied : f.copyFailed);
           }}
         >
           {f.copyText}
         </button>
       </div>
-      <p className="copy-note" role="status" aria-live="polite">
-        {note}
+      <p className={status.kind === "done" && !status.ok ? "copy-note err" : "copy-note"} role="status" aria-live="polite">
+        {status.kind === "sending" ? f.sending : status.kind === "done" ? status.text : ""}
       </p>
     </form>
   );

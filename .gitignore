@@ -9,3 +9,5 @@ plans/
 public/images/
 next-env.d.ts
 *.tsbuildinfo
+# Local secrets for `wrangler dev`
+.dev.vars

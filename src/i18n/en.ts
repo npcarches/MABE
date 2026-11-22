@@ -308,7 +308,7 @@ export const en: Messages = {
     "copyFailed": "Could not copy. Please select and copy it manually.",
     "form": {
       "heading": "Send a shoot request",
-      "sub": "Fill in the basics so MABE can quote and schedule. This site does not store or send anything: the buttons below open your email or Zalo with the message already written.",
+      "sub": "Fill in the basics so MABE can quote and schedule. MABE receives the request by email and replies on the phone number you leave.",
       "name": "Full name",
       "phone": "Phone or Zalo",
       "brand": "Brand",
@@ -321,13 +321,15 @@ export const en: Messages = {
       "message": "Notes",
       "messagePh": "Concept, location, deadline, reference links…",
       "optional": "Optional",
-      "sendEmail": "Send by email",
+      "send": "Send request",
+      "sending": "Sending…",
+      "sent": "Request sent. MABE will get back to you soon.",
+      "sendFailed": "Could not send. Please try again or message MABE directly on Zalo or by email.",
       "sendZalo": "Send on Zalo",
       "copyText": "Copy message",
       "copied": "Message copied.",
       "zaloCopied": "Message copied. Paste it into Zalo.",
       "copyFailed": "Could not copy. Please select and copy it manually.",
-      "subject": "Shoot request",
       "greeting": "Hello MABE, I would like to book a shoot."
     }
   },

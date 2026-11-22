@@ -1,6 +1,6 @@
 # MABE — Website chụp ảnh catalog và lookbook
 
-Website Next.js (App Router, TypeScript), xuất ra HTML tĩnh: chạy `npm run build` là có thư mục `out/` để đưa lên bất kỳ hosting tĩnh nào. Không có máy chủ và không lưu dữ liệu: form ở trang Liên hệ chỉ soạn sẵn nội dung rồi mở email hoặc Zalo của người dùng.
+Website Next.js (App Router, TypeScript), xuất ra HTML tĩnh: chạy `npm run build` là có thư mục `out/` để đưa lên bất kỳ hosting tĩnh nào. Phần lớn là trang tĩnh. Chỉ có một đường động `/api/contact` (Cloudflare Worker trong `worker/`) nhận form ở trang Liên hệ và gửi email cho MABE qua Resend; không lưu dữ liệu ở đâu.
 
 ## Cài đặt và chạy
 
@@ -29,9 +29,28 @@ Kết nối repo GitHub (Workers & Pages → Create → Import a repository), r�
 | Deploy command | `npx wrangler deploy` |
 | Preview command | `npx wrangler versions upload` |
 
-`wrangler.jsonc` chỉ cho Cloudflare phục vụ thư mục `out/`. Phiên bản Node lấy từ `.node-version` (22, wrangler cần Node 22.12+). Nhánh được deploy chính thức đặt ở Settings → Build → Branch control → Production branch (hiện là `staging`); các nhánh khác có link xem thử riêng. Mỗi lần push, Cloudflare tự nén ảnh sang WebP, build và đưa web lên.
+`wrangler.jsonc` cho Cloudflare phục vụ thư mục `out/` và chạy `worker/index.ts` cho đường `/api/*`. Phiên bản Node lấy từ `.node-version` (22, wrangler cần Node 22.12+). Nhánh được deploy chính thức đặt ở Settings → Build → Branch control → Production branch (hiện là `staging`); các nhánh khác có link xem thử riêng. Mỗi lần push, Cloudflare tự nén ảnh sang WebP, build và đưa web lên.
 
-Nếu dùng Cloudflare Pages thay vì Workers: Build command `npm run build`, Build output directory `out`.
+## Form liên hệ gửi email (Resend)
+
+Form ở trang Liên hệ gửi tới `POST /api/contact`, do `worker/index.ts` xử lý và gọi Resend để gửi email về `CONTACT_TO` (trong `wrangler.jsonc`). Các trang khác vẫn là tệp tĩnh miễn phí; `run_worker_first` chỉ cho `/api/*` chạy Worker.
+
+Thiết lập một lần:
+
+1. Tạo tài khoản tại resend.com, **đăng ký bằng chính email nhận thư** (`mabe.product@gmail.com`), rồi tạo API key.
+2. Đặt khóa vào Cloudflare (không ghi vào code hay git):
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+```
+
+3. Khi chưa xác minh tên miền, Resend chỉ gửi được từ `onboarding@resend.dev` tới email chủ tài khoản, đúng với cấu hình hiện tại. Có tên miền thì xác minh trong Resend (thêm bản ghi DNS), rồi đổi `CONTACT_FROM` trong `wrangler.jsonc` thành ví dụ `MABE Website <no-reply@ten-mien-cua-ban>`.
+
+Chạy thử trên máy: `npm run build`, tạo tệp `.dev.vars` (đã nằm trong `.gitignore`) chứa `RESEND_API_KEY=...`, rồi `npx wrangler dev`. `npm run dev` không chạy Worker nên nút "Gửi yêu cầu" sẽ báo lỗi ở chế độ này.
+
+Chống spam: có ô ẩn đánh bẫy robot, giới hạn độ dài, và chỉ nhận yêu cầu từ chính trang web. Nếu vẫn bị gửi rác, thêm Cloudflare Turnstile (miễn phí).
+
+Nếu dùng Cloudflare Pages thay vì Workers (Pages không chạy `worker/`, form cần chuyển sang Pages Functions): Build command `npm run build`, Build output directory `out`.
 
 Ảnh WebP (`public/images/`) không lưu trong git, chỉ ảnh gốc trong `media-src/images/`. Khi chạy `npm run dev` ở máy mới, chạy `npm run images` một lần trước để có ảnh.
 
