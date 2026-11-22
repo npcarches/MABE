@@ -324,13 +324,7 @@ export const en: Messages = {
       "send": "Send request",
       "sending": "Sending…",
       "sent": "Request sent. MABE will get back to you soon.",
-      "sendFailed": "Could not send. Please try again or message MABE directly on Zalo or by email.",
-      "sendZalo": "Send on Zalo",
-      "copyText": "Copy message",
-      "copied": "Message copied.",
-      "zaloCopied": "Message copied. Paste it into Zalo.",
-      "copyFailed": "Could not copy. Please select and copy it manually.",
-      "greeting": "Hello MABE, I would like to book a shoot."
+      "sendFailed": "Could not send. Please try again or message MABE directly on Zalo or by email."
     }
   },
   "projects": {

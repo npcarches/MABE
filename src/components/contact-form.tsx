@@ -2,15 +2,13 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { useI18n } from "@/i18n/i18n-provider";
-import { MAIN_ZALO } from "@/data/contact";
-import { copyText } from "./clipboard";
 
 type Service = "look" | "cat" | "other";
 type Status = { kind: "idle" | "sending" } | { kind: "done"; text: string; ok: boolean };
 
 /**
- * Request form. "Send request" posts to the Worker at /api/contact (worker/index.ts), which emails
- * MABE. Zalo and copy remain as alternatives that hand the written message to the visitor.
+ * Request form. The single "Send request" button posts to the Worker at /api/contact
+ * (worker/index.ts), which emails MABE through Resend.
  */
 export function ContactForm() {
   const { m } = useI18n();
@@ -33,24 +31,6 @@ export function ContactForm() {
     };
   };
 
-  /** The same request written out for Zalo or the clipboard, in the current language. */
-  const message = (): string => {
-    const v = values();
-    const service = { look: f.serviceLook, cat: f.serviceCat, other: f.serviceOther }[v.service] ?? "";
-    const rows: [string, string][] = [
-      [f.name, v.name],
-      [f.phone, v.phone],
-      [f.brand, v.brand],
-      [f.service, service],
-      [f.qty, v.qty],
-      [f.date, v.date],
-      [f.message, v.message],
-    ];
-    return [f.greeting, ...rows.filter(([, val]) => val).map(([k, val]) => `${k}: ${val}`)].join("\n");
-  };
-
-  // Browser validation (required fields) runs first; the Zalo and copy buttons only act on a valid form.
-  const valid = () => formRef.current?.reportValidity() ?? false;
   const done = (ok: boolean, text: string) => setStatus({ kind: "done", ok, text });
 
   const onSubmit = async (e: FormEvent) => {
@@ -68,13 +48,6 @@ export function ContactForm() {
     } catch {
       done(false, f.sendFailed);
     }
-  };
-
-  const zalo = async () => {
-    if (!valid()) return;
-    const ok = await copyText(message());
-    done(ok, ok ? f.zaloCopied : f.copyFailed);
-    window.open(MAIN_ZALO, "_blank", "noopener");
   };
 
   const sending = status.kind === "sending";
@@ -132,20 +105,6 @@ export function ContactForm() {
       <div className="form-actions">
         <button className="btn" type="submit" disabled={sending}>
           {sending ? f.sending : f.send}
-        </button>
-        <button className="btn zalo" type="button" onClick={zalo}>
-          {f.sendZalo}
-        </button>
-        <button
-          className="btn line"
-          type="button"
-          onClick={async () => {
-            if (!valid()) return;
-            const ok = await copyText(message());
-            done(ok, ok ? f.copied : f.copyFailed);
-          }}
-        >
-          {f.copyText}
         </button>
       </div>
       <p className={status.kind === "done" && !status.ok ? "copy-note err" : "copy-note"} role="status" aria-live="polite">

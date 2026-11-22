@@ -323,13 +323,7 @@ export const vi = {
       "send": "Gửi yêu cầu",
       "sending": "Đang gửi…",
       "sent": "Đã gửi yêu cầu. MABE sẽ phản hồi bạn sớm.",
-      "sendFailed": "Chưa gửi được. Bạn hãy thử lại hoặc nhắn trực tiếp qua Zalo hoặc email.",
-      "sendZalo": "Gửi qua Zalo",
-      "copyText": "Sao chép nội dung",
-      "copied": "Đã sao chép nội dung.",
-      "zaloCopied": "Đã sao chép nội dung, hãy dán vào Zalo.",
-      "copyFailed": "Không sao chép được, bạn hãy chọn và sao chép thủ công.",
-      "greeting": "Xin chào MABE, mình muốn đặt lịch chụp."
+      "sendFailed": "Chưa gửi được. Bạn hãy thử lại hoặc nhắn trực tiếp qua Zalo hoặc email."
     }
   },
   "projects": {
