@@ -18,7 +18,7 @@ export default function PricingPage() {
 
   return (
     <>
-      <PageHead title={p.title} heading={p.heading} lead={p.lead} />
+      <PageHead eyebrow={`02 / ${m.nav.pricing}`} title={p.title} heading={p.heading} lead={p.lead} />
 
       <section className="block">
         <div className="wrap">

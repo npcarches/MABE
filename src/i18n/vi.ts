@@ -19,7 +19,16 @@ export const vi = {
     "close": "Đóng",
     "language": "Ngôn ngữ",
     "menu": "Menu",
-    "homeLabel": "MABE, về trang chủ"
+    "homeLabel": "MABE, về trang chủ",
+    "prev": "Trước",
+    "next": "Tiếp",
+    "nowShowing": "Đang chiếu",
+    "all": "Tất cả",
+    "viewProjects": "Xem dự án",
+    "getQuote": "Nhận báo giá",
+    "contact": "Liên hệ",
+    "pause": "Tạm dừng",
+    "play": "Chạy tiếp"
   },
   "nav": {
     "home": "Trang chủ",
@@ -29,7 +38,13 @@ export const vi = {
     "contact": "Liên hệ"
   },
   "footer": {
-    "tagline": "Chụp ảnh lookbook và catalog, TP.HCM"
+    "tagline": "Chụp ảnh lookbook và catalog, TP.HCM",
+    "slogan": "Ảnh đẹp, bán được hàng.",
+    "services": "Dịch vụ",
+    "pages": "Trang",
+    "contact": "Liên hệ",
+    "rights": "Ảnh do MABE thực hiện, bản quyền thuộc khách hàng.",
+    "social": "Mạng xã hội"
   },
   "alt": {
     "lb-1-1": "Váy chấm bi nâu dựa tường kem, ảnh lookbook",
@@ -62,112 +77,106 @@ export const vi = {
   "home": {
     "title": "MABE | Chụp ảnh lookbook và catalog",
     "hero": {
-      "heading": "Ảnh sản phẩm chuẩn màu, bảng giá công khai, giao trong 3–5 ngày.",
+      "eyebrow": "MABE Production · TP.HCM",
+      "line1": "Ảnh đẹp",
+      "line2": "bán được hàng.",
       "lead": "MABE chụp ảnh lookbook và catalog cho thương hiệu thời trang và sản phẩm. Mỗi góc chụp nhắm vào điểm bán hàng của bạn, mỗi bức ảnh giữ đúng màu, chất liệu và phom dáng thật.",
-      "perks": [
-        "Ảnh gốc đã lọc trong 24h (lookbook)",
-        "Chụp thử 1 sản phẩm để bạn duyệt trước (catalog)",
-        "2 lần chỉnh sửa miễn phí",
-        "Cọc 50%, nghiệm thu xong mới trả nốt"
-      ]
+      "carouselLabel": "Dự án nổi bật"
     },
-    "lookbookCaption": "Ảnh do MABE thực hiện.",
+    "marquee": [
+      "Lookbook",
+      "Catalog",
+      "Product lifestyle",
+      "Chuẩn màu",
+      "TP.HCM"
+    ],
     "services": {
-      "heading": "Hai dịch vụ cho hai giai đoạn của thương hiệu.",
-      "sub": "Giá từng gói được ghi rõ ngay bên dưới, không cần chờ báo giá.",
+      "eyebrow": "Dịch vụ",
+      "heading": "Ba dịch vụ, một chuẩn hình ảnh.",
       "look": {
-        "title": "Chụp ảnh lookbook",
-        "body": "Concept, bối cảnh, người mẫu và trang phục được phối hợp trước khi bấm máy, để cả bộ sưu tập kể cùng một câu chuyện.",
-        "bullets": [
-          "Moodboard định hướng góc chụp, ánh sáng, dáng pose, tone màu",
-          "Đề xuất người mẫu, MUA và bối cảnh phù hợp",
-          "Xem ảnh trực tiếp tại set hoặc duyệt nhanh online"
-        ],
-        "cta": "Xem bảng giá lookbook"
+        "name": "Lookbook",
+        "kw": "Concept · Người mẫu · Bối cảnh",
+        "desc": "Concept, bối cảnh, người mẫu và trang phục được phối hợp trước khi bấm máy, để cả bộ sưu tập kể cùng một câu chuyện."
       },
       "cat": {
-        "title": "Chụp ảnh catalog sản phẩm",
-        "body": "Chụp hàng loạt, đồng nhất giữa các mã hàng, chính xác về màu sắc và chất liệu. Bạn gửi hàng về studio, MABE lo phần còn lại.",
-        "bullets": [
-          "Gói 4 góc, 6 góc hoặc tùy chỉnh",
-          "Phông trắng #FFFFFF, xám nhạt hoặc tách nền PNG",
-          "Có gói hỏa tốc, nhận ảnh trong 24h"
-        ],
-        "cta": "Xem bảng giá catalog"
-      }
+        "name": "Catalog",
+        "kw": "4 góc · 6 góc · Tách nền",
+        "desc": "Chụp hàng loạt, đồng nhất giữa các mã hàng, chính xác về màu sắc và chất liệu. Bạn gửi hàng về studio, MABE lo phần còn lại."
+      },
+      "life": {
+        "name": "Lifestyle",
+        "kw": "Sản phẩm · Phối đồ · Bối cảnh thật",
+        "desc": "Đặt sản phẩm vào bối cảnh và cách dùng thật, để khách hình dung được món đồ trong đời sống của họ."
+      },
+      "quote": "Báo giá theo dự án"
     },
-    "values": {
-      "heading": "Bốn điều MABE giữ trong mọi buổi chụp.",
+    "stats": {
+      "eyebrow": "Con số",
+      "projects": "Dự án trên portfolio",
+      "brands": "Thương hiệu đồng hành",
+      "days": "Ngày làm việc để nhận ảnh",
+      "revisions": "Lần chỉnh sửa miễn phí",
+      "daysValue": "3–5",
+      "revisionsValue": "2"
+    },
+    "manifesto": {
+      "eyebrow": "Cách MABE làm việc",
+      "a": "Ảnh đẹp phải",
+      "em": "bán được",
+      "b": "hàng"
+    },
+    "values": [
+      {
+        "title": "Thẩm mỹ đi đôi với chuyển đổi",
+        "body": "Mỗi góc chụp và bối cảnh làm nổi bật điểm bán hàng độc nhất (USP), thúc đẩy khách chốt đơn thay vì chỉ đẹp đơn thuần."
+      },
+      {
+        "title": "Trung thực và chuẩn xác",
+        "body": "Tái hiện đúng màu sắc, chất liệu, phom dáng thực tế, giúp giảm tỷ lệ hoàn hàng và phản hồi sai lệch trên sàn thương mại điện tử, mạng xã hội."
+      },
+      {
+        "title": "Tối ưu chi phí bộ sưu tập",
+        "body": "Tư vấn giải pháp sản xuất linh hoạt theo từng giai đoạn của thương hiệu, để hiệu quả đầu tư cao nhất trên từng ngân sách."
+      },
+      {
+        "title": "Quy trình tinh gọn và chuyên nghiệp",
+        "body": "Đơn giản hóa từ tiếp nhận sản phẩm, tiền kỳ đến hậu kỳ bàn giao, giúp bạn tiết kiệm thời gian và yên tâm về tiến độ."
+      }
+    ],
+    "partnersHeading": "Đối tác và thương hiệu đã đồng hành.",
+    "partnersEyebrow": "Đối tác",
+    "faq": {
+      "eyebrow": "FAQ",
+      "heading": "Câu hỏi thường gặp",
       "items": [
         {
-          "title": "Thẩm mỹ đi đôi với chuyển đổi",
-          "body": "Mỗi góc chụp và bối cảnh làm nổi bật điểm bán hàng độc nhất (USP), thúc đẩy khách chốt đơn thay vì chỉ đẹp đơn thuần."
+          "q": "Giá đã gồm VAT chưa, thanh toán thế nào?",
+          "a": "Giá chưa gồm VAT. Bạn cọc 50% để giữ lịch, 50% còn lại thanh toán khi đã nghiệm thu bộ ảnh."
         },
         {
-          "title": "Trung thực và chuẩn xác",
-          "body": "Tái hiện đúng màu sắc, chất liệu, phom dáng thực tế, giúp giảm tỷ lệ hoàn hàng và phản hồi sai lệch trên sàn thương mại điện tử, mạng xã hội."
+          "q": "Bao lâu thì nhận được ảnh?",
+          "a": "Ảnh hoàn thiện giao trong 3–5 ngày làm việc. Catalog có gói hỏa tốc nhận ảnh trong 24h; lookbook có ảnh gốc đã lọc trong 24h."
         },
         {
-          "title": "Tối ưu chi phí bộ sưu tập",
-          "body": "Tư vấn giải pháp sản xuất linh hoạt theo từng giai đoạn của thương hiệu, để hiệu quả đầu tư cao nhất trên từng ngân sách."
+          "q": "Nếu chưa ưng ảnh thì sao?",
+          "a": "Mọi gói đều có 2 lần chỉnh sửa miễn phí. Với catalog, MABE chụp thử 1 sản phẩm để bạn duyệt góc máy, ánh sáng và màu trước khi chụp cả lô."
         },
         {
-          "title": "Quy trình tinh gọn và chuyên nghiệp",
-          "body": "Đơn giản hóa từ tiếp nhận sản phẩm, tiền kỳ đến hậu kỳ bàn giao, giúp bạn tiết kiệm thời gian và yên tâm về tiến độ."
+          "q": "Tôi không ở gần studio thì gửi hàng thế nào?",
+          "a": "Bạn gửi sản phẩm về studio, hoặc đặt lịch để ekip MABE đến chụp tại kho, showroom của bạn."
+        },
+        {
+          "q": "MABE có lo người mẫu, MUA, stylist không?",
+          "a": "Có. MABE đề xuất người mẫu, MUA và bối cảnh phù hợp concept. Người mẫu, MUA, stylist, video và chụp outdoor được báo giá riêng."
         }
       ]
     },
-    "gallery": {
-      "heading": "Ảnh mẫu: cùng ánh sáng, cùng tỷ lệ, cùng một chuẩn.",
-      "sub": "Nhiều mẫu, nhiều trang phục, xếp từ nền sáng đến nền tối để mắt đọc liền mạch.",
-      "cta": "Xem dự án và đối tác"
-    },
-    "prices": {
-      "heading": "Giá công khai, chốt trước khi chụp.",
-      "sub": "Bạn có thể tính nhanh chi phí ngay trên trang bảng giá.",
-      "lookStandard": {
-        "label": "Lookbook, Tiêu chuẩn",
-        "text": "4 tấm: full người, 2 chân dung, 1 cận chất liệu."
-      },
-      "lookAdvanced": {
-        "label": "Lookbook, Nâng cao",
-        "text": "6 tấm: 2 full người, 2 chân dung, 2 cận chất liệu."
-      },
-      "catStandard": {
-        "label": "Catalog, Tiêu chuẩn",
-        "text": "4 tấm: trước, sau, trái, phải."
-      },
-      "catAdvanced": {
-        "label": "Catalog, Nâng cao",
-        "text": "6 tấm, thêm góc trên và chi tiết."
-      },
-      "cta": "Xem toàn bộ bảng giá"
-    },
-    "phases": {
-      "heading": "Quy trình 4 bước, bạn luôn biết đang ở đâu.",
-      "items": [
-        {
-          "title": "1. Tư vấn và báo giá",
-          "sub": "Chọn gói phù hợp"
-        },
-        {
-          "title": "2. Gửi mẫu hoặc lên concept",
-          "sub": "Chốt lịch sản xuất"
-        },
-        {
-          "title": "3. Chụp và duyệt mẫu trực tiếp",
-          "sub": "Đúng ý ngay tại set"
-        },
-        {
-          "title": "4. Hậu kỳ chuẩn màu và bàn giao",
-          "sub": "3–5 ngày làm việc"
-        }
-      ],
-      "cta": "Xem quy trình chi tiết"
-    },
-    "cta": {
-      "heading": "Sẵn sàng chụp bộ sưu tập tiếp theo?",
-      "body": "Nhắn Zalo hoặc để lại thông tin, MABE xác nhận lịch cho bạn."
+    "contact": {
+      "eyebrow": "Liên hệ",
+      "a": "Chụp cùng",
+      "em": "MABE",
+      "body": "Nhắn Zalo hoặc để lại thông tin, MABE xác nhận lịch cho bạn.",
+      "more": "Mọi kênh liên hệ"
     }
   },
   "projectsPage": {
@@ -176,14 +185,22 @@ export const vi = {
     "lead": "Những bộ ảnh lookbook và catalog MABE thực hiện, cùng các thương hiệu đã đồng hành.",
     "featured": "Dự án tiêu biểu",
     "filterLabel": "Lọc dự án",
-    "partnersHeading": "Đối tác và thương hiệu đã đồng hành.",
     "viewProject": "Xem dự án",
     "viewPhoto": "Xem ảnh",
     "client": "Khách hàng",
     "industry": "Lĩnh vực",
     "challenge": "Thử thách",
     "request": "Yêu cầu riêng",
-    "copyright": "Hình ảnh được thực hiện bởi MABE và thuộc sở hữu bản quyền bởi khách hàng ở trên."
+    "copyright": "Hình ảnh được thực hiện bởi MABE và thuộc sở hữu bản quyền bởi khách hàng ở trên.",
+    "all": "Tất cả",
+    "backToAll": "Tất cả dự án",
+    "prevProject": "Dự án trước",
+    "nextProject": "Dự án tiếp theo",
+    "approach": "Cách làm",
+    "result": "Kết quả",
+    "photoOf": "Ảnh {n} / {total}",
+    "quoteHeading": "Muốn một bộ ảnh như thế này?",
+    "moreProjects": "Dự án khác"
   },
   "pricing": {
     "title": "Bảng giá | MABE",

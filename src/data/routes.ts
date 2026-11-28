@@ -1,4 +1,5 @@
 import type { Messages } from "@/i18n/vi";
+import type { ProjectType } from "./projects";
 
 // Site pages. The `id` matches the hash used by the old single-page site (index.html#du-an …);
 // `label` is the key of the nav text in the messages (nav.*).
@@ -13,3 +14,9 @@ export const ROUTES = [
 export type RouteId = (typeof ROUTES)[number]["id"];
 
 export const href = (id: RouteId) => ROUTES.find((r) => r.id === id)!.href;
+
+/** Detail page of one project (see app/du-an/[id]/page.tsx). */
+export const projectHref = (id: string) => `/du-an/${id}/`;
+
+/** Project list, optionally opened on one type filter (look | cat | life). */
+export const projectsHref = (type?: ProjectType) => (type ? `/du-an/?type=${type}` : "/du-an/");

@@ -38,11 +38,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  colorScheme: "light",
+  colorScheme: "dark",
+  themeColor: "#0c0e0c",
 };
 
-// Runs before first paint: hides the page while a stored English choice is applied (see .i18n-pending).
-const prePaint = `try{if(localStorage.getItem(${JSON.stringify(LANG_STORAGE_KEY)})==="en"){document.documentElement.classList.add("i18n-pending");document.documentElement.lang="en"}}catch(e){}`;
+// Runs before first paint: marks JS as available (enables .reveal animations) and hides the page
+// while a stored English choice is applied (see .i18n-pending).
+const prePaint = `document.documentElement.classList.add("js");try{if(localStorage.getItem(${JSON.stringify(LANG_STORAGE_KEY)})==="en"){document.documentElement.classList.add("i18n-pending");document.documentElement.lang="en"}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -10,7 +10,10 @@ import { LangToggle } from "./lang-toggle";
 /** Above this width the nav is always visible, so the mobile menu closes. */
 const DESKTOP_MIN = 960;
 
-const samePath = (a: string, b: string) => a.replace(/\/$/, "") === b.replace(/\/$/, "");
+const trim = (p: string) => p.replace(/\/$/, "");
+/** A nav item is current on its own page and, except for home, on pages below it (/du-an/{id}/). */
+const isCurrent = (pathname: string, href: string) =>
+  href === "/" ? trim(pathname) === "" : trim(pathname) === trim(href) || pathname.startsWith(href);
 
 /** `logo` is rendered by the (server) layout so its SVG stays out of the client bundle. */
 export function SiteHeader({ logo }: { logo: ReactNode }) {
@@ -68,7 +71,7 @@ export function SiteHeader({ logo }: { logo: ReactNode }) {
         >
           {ROUTES.map((r) => (
             <li key={r.id}>
-              <Link href={r.href} aria-current={samePath(pathname, r.href) ? "page" : undefined}>
+              <Link href={r.href} aria-current={isCurrent(pathname, r.href) ? "page" : undefined}>
                 {m.nav[r.label]}
               </Link>
             </li>

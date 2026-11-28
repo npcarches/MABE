@@ -20,7 +20,16 @@ export const en: Messages = {
     "close": "Close",
     "language": "Language",
     "menu": "Menu",
-    "homeLabel": "MABE, back to home"
+    "homeLabel": "MABE, back to home",
+    "prev": "Previous",
+    "next": "Next",
+    "nowShowing": "Now showing",
+    "all": "All",
+    "viewProjects": "View projects",
+    "getQuote": "Get a quote",
+    "contact": "Contact",
+    "pause": "Pause",
+    "play": "Play"
   },
   "nav": {
     "home": "Home",
@@ -30,7 +39,13 @@ export const en: Messages = {
     "contact": "Contact"
   },
   "footer": {
-    "tagline": "Lookbook and catalog photography, Ho Chi Minh City"
+    "tagline": "Lookbook and catalog photography, Ho Chi Minh City",
+    "slogan": "Photos that sell.",
+    "services": "Services",
+    "pages": "Pages",
+    "contact": "Contact",
+    "rights": "Photos by MABE, copyright of the respective clients.",
+    "social": "Social"
   },
   "alt": {
     "lb-1-1": "Brown polka-dot dress against a cream wall, lookbook photo",
@@ -63,112 +78,106 @@ export const en: Messages = {
   "home": {
     "title": "MABE | Lookbook and catalog photography",
     "hero": {
-      "heading": "True-color product photos, public pricing, delivered in 3–5 days.",
+      "eyebrow": "MABE Production · Ho Chi Minh City",
+      "line1": "Photos",
+      "line2": "that sell.",
       "lead": "MABE shoots lookbook and catalog photos for fashion and product brands. Every angle targets your selling points, and every photo keeps the real color, material and silhouette.",
-      "perks": [
-        "Selected originals within 24h (lookbook)",
-        "A test shot of 1 product for your approval first (catalog)",
-        "2 free revisions",
-        "50% deposit, pay the rest after approval"
-      ]
+      "carouselLabel": "Featured projects"
     },
-    "lookbookCaption": "Photos shot by MABE.",
+    "marquee": [
+      "Lookbook",
+      "Catalog",
+      "Product lifestyle",
+      "True color",
+      "Ho Chi Minh City"
+    ],
     "services": {
-      "heading": "Two services for two stages of your brand.",
-      "sub": "Each package price is listed below, no need to wait for a quote.",
+      "eyebrow": "Services",
+      "heading": "Three services, one image standard.",
       "look": {
-        "title": "Lookbook photography",
-        "body": "Concept, setting, models and outfits are coordinated before the shoot, so the whole collection tells one story.",
-        "bullets": [
-          "Moodboard guiding angles, lighting, poses and color tone",
-          "Suggested models, MUA and suitable locations",
-          "Review photos live on set or quickly online"
-        ],
-        "cta": "View lookbook pricing"
+        "name": "Lookbook",
+        "kw": "Concept · Models · Location",
+        "desc": "Concept, setting, models and outfits are coordinated before the shoot, so the whole collection tells one story."
       },
       "cat": {
-        "title": "Product catalog photography",
-        "body": "Batch shooting, consistent across SKUs, accurate in color and material. Send your products to the studio and MABE handles the rest.",
-        "bullets": [
-          "4-angle, 6-angle or custom packages",
-          "White #FFFFFF, light gray or cut-out PNG background",
-          "Rush package available, photos within 24h"
-        ],
-        "cta": "View catalog pricing"
-      }
+        "name": "Catalog",
+        "kw": "4 angles · 6 angles · Cut-out",
+        "desc": "Batch shooting, consistent across SKUs, accurate in color and material. Send your products to the studio and MABE handles the rest."
+      },
+      "life": {
+        "name": "Lifestyle",
+        "kw": "Product · Styling · Real settings",
+        "desc": "Products placed in real settings and real use, so customers can picture them in their own lives."
+      },
+      "quote": "Quoted per project"
     },
-    "values": {
-      "heading": "Four things MABE keeps in every shoot.",
+    "stats": {
+      "eyebrow": "In numbers",
+      "projects": "Projects in the portfolio",
+      "brands": "Brands we have worked with",
+      "days": "Working days to delivery",
+      "revisions": "Free revision rounds",
+      "daysValue": "3–5",
+      "revisionsValue": "2"
+    },
+    "manifesto": {
+      "eyebrow": "How MABE works",
+      "a": "Beautiful photos must",
+      "em": "sell",
+      "b": "the product"
+    },
+    "values": [
+      {
+        "title": "Aesthetics that drive conversion",
+        "body": "Every angle and setting highlights your unique selling point (USP), pushing customers to buy rather than just looking pretty."
+      },
+      {
+        "title": "Honest and accurate",
+        "body": "Faithful color, material and fit, reducing returns and misleading feedback on e-commerce platforms and social media."
+      },
+      {
+        "title": "Optimized collection cost",
+        "body": "Flexible production advice for each stage of your brand, for the best return on every budget."
+      },
+      {
+        "title": "Lean, professional process",
+        "body": "Simplified from product intake and pre-production to post-production and delivery, saving you time and worry."
+      }
+    ],
+    "partnersHeading": "Partners and brands we have worked with.",
+    "partnersEyebrow": "Partners",
+    "faq": {
+      "eyebrow": "FAQ",
+      "heading": "Frequently asked questions",
       "items": [
         {
-          "title": "Aesthetics that drive conversion",
-          "body": "Every angle and setting highlights your unique selling point (USP), pushing customers to buy rather than just looking pretty."
+          "q": "Do prices include VAT, and how do I pay?",
+          "a": "Prices exclude VAT. A 50% deposit holds your date; the other 50% is paid once you have approved the photos."
         },
         {
-          "title": "Honest and accurate",
-          "body": "Faithful color, material and fit, reducing returns and misleading feedback on e-commerce platforms and social media."
+          "q": "How soon do I get the photos?",
+          "a": "Finished photos are delivered in 3–5 working days. Catalog has an express option with photos in 24h; lookbook selects are sent within 24h."
         },
         {
-          "title": "Optimized collection cost",
-          "body": "Flexible production advice for each stage of your brand, for the best return on every budget."
+          "q": "What if I am not happy with the photos?",
+          "a": "Every package includes 2 free revision rounds. For catalog, MABE shoots one test product so you can approve angles, light and color before the full batch."
         },
         {
-          "title": "Lean, professional process",
-          "body": "Simplified from product intake and pre-production to post-production and delivery, saving you time and worry."
+          "q": "I am not near the studio. How do I send products?",
+          "a": "Ship your products to the studio, or book the MABE crew to shoot at your warehouse or showroom."
+        },
+        {
+          "q": "Can MABE arrange models, MUA and stylists?",
+          "a": "Yes. MABE suggests models, MUA and locations that fit the concept. Models, MUA, stylists, video and outdoor shoots are quoted separately."
         }
       ]
     },
-    "gallery": {
-      "heading": "Samples: same lighting, same ratio, one standard.",
-      "sub": "Different models and outfits, ordered from light backgrounds to dark so the eye reads them as one.",
-      "cta": "View projects and partners"
-    },
-    "prices": {
-      "heading": "Public pricing, confirmed before the shoot.",
-      "sub": "You can quickly estimate costs on the pricing page.",
-      "lookStandard": {
-        "label": "Lookbook, Standard",
-        "text": "4 shots: 1 full-body, 2 portraits, 1 fabric close-up."
-      },
-      "lookAdvanced": {
-        "label": "Lookbook, Advanced",
-        "text": "6 shots: 2 full-body, 2 portraits, 2 fabric close-ups."
-      },
-      "catStandard": {
-        "label": "Catalog, Standard",
-        "text": "4 shots: front, back, left, right."
-      },
-      "catAdvanced": {
-        "label": "Catalog, Advanced",
-        "text": "6 shots, plus top and detail angles."
-      },
-      "cta": "View full pricing"
-    },
-    "phases": {
-      "heading": "A 4-step process, so you always know where you are.",
-      "items": [
-        {
-          "title": "1. Consultation and quote",
-          "sub": "Choose the right package"
-        },
-        {
-          "title": "2. Send samples or build the concept",
-          "sub": "Lock the production schedule"
-        },
-        {
-          "title": "3. Shoot and approve live",
-          "sub": "Exactly as you want it, on set"
-        },
-        {
-          "title": "4. True-color post-production and delivery",
-          "sub": "3–5 working days"
-        }
-      ],
-      "cta": "View detailed process"
-    },
-    "cta": {
-      "heading": "Ready to shoot your next collection?",
-      "body": "Message us on Zalo or leave your details, and MABE will confirm your schedule."
+    "contact": {
+      "eyebrow": "Contact",
+      "a": "Let's",
+      "em": "shoot",
+      "body": "Message us on Zalo or leave your details, and MABE will confirm your schedule.",
+      "more": "All contact options"
     }
   },
   "projectsPage": {
@@ -177,14 +186,22 @@ export const en: Messages = {
     "lead": "The lookbook and catalog sets MABE has shot, and the brands we have worked with.",
     "featured": "Featured projects",
     "filterLabel": "Filter projects",
-    "partnersHeading": "Partners and brands we have worked with.",
     "viewProject": "View project",
     "viewPhoto": "View photo",
     "client": "Client",
     "industry": "Industry",
     "challenge": "Challenge",
     "request": "Special requirements",
-    "copyright": "Photos were shot by MABE and the copyright belongs to the client above."
+    "copyright": "Photos were shot by MABE and the copyright belongs to the client above.",
+    "all": "All",
+    "backToAll": "All projects",
+    "prevProject": "Previous project",
+    "nextProject": "Next project",
+    "approach": "Approach",
+    "result": "Result",
+    "photoOf": "Photo {n} of {total}",
+    "quoteHeading": "Want a set like this?",
+    "moreProjects": "More projects"
   },
   "pricing": {
     "title": "Pricing | MABE",

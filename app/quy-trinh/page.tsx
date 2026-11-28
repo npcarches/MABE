@@ -11,7 +11,7 @@ export default function ProcessPage() {
   const p = m.process;
   return (
     <>
-      <PageHead title={p.title} heading={p.heading} lead={p.lead} />
+      <PageHead eyebrow={`03 / ${m.nav.process}`} title={p.title} heading={p.heading} lead={p.lead} />
 
       <section className="block">
         <div className="wrap">
@@ -26,7 +26,7 @@ export default function ProcessPage() {
               <h2>{p.ctaHeading}</h2>
               <p>{p.ctaBody}</p>
             </div>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <div className="cta-row">
               <Link className="btn" href={href("bang-gia")}>
                 {m.common.viewPricing}
               </Link>

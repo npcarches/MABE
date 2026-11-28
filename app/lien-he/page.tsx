@@ -11,7 +11,7 @@ export default function ContactPage() {
   const c = m.contact;
   return (
     <>
-      <PageHead title={c.title} heading={c.heading} lead={c.lead} />
+      <PageHead eyebrow={`04 / ${m.nav.contact}`} title={c.title} heading={c.heading} lead={c.lead} />
       <section className="block">
         <div className="wrap contact-grid">
           <div className="contact-left">

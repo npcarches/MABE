@@ -1,11 +1,13 @@
 import type { Messages } from "@/i18n/vi";
 
-export type ProjectType = "look" | "cat" | "life";
+/** Project types / services, in display order. */
+export const PROJECT_TYPES = ["look", "cat", "life"] as const;
+export type ProjectType = (typeof PROJECT_TYPES)[number];
 
 /** Key of a project's text in the messages (src/i18n/vi.ts → projects). */
 export type ProjectId = keyof Messages["projects"];
 
-/** A project's text in the messages. `approach`/`result` are kept for a future detail view. */
+/** A project's text in the messages. Optional fields are shown on the project page only when present. */
 export interface ProjectText {
   title: string;
   industry: string;
@@ -21,8 +23,10 @@ export interface Project {
   type: ProjectType;
   /** Brand name (not translated). */
   brand: string;
-  /** Overrides the client shown in the detail dialog. */
+  /** Overrides the client shown on the project page. */
   client?: string;
+  /** MABE's own sample set, not a client brand (left out of the brand count). */
+  sample?: true;
   /** Image keys (see src/data/images.ts). The first one is the card cover. */
   imgs: string[];
 }
@@ -40,7 +44,7 @@ export const PROJECTS: Project[] = [
   { id: "gemgarden", type: "cat", brand: "Gemgarden", imgs: ["cp-gemgarden-1", "cp-gemgarden-2", "cp-gemgarden-3", "cp-gemgarden-4", "cp-gemgarden-5", "cp-gemgarden-6"] },
   { id: "hoan-my-bo-xanh-ngoc", type: "cat", brand: "Hoàn Mỹ", imgs: ["cp-hoanmy-1", "cp-hoanmy-2", "cp-hoanmy-3", "cp-hoanmy-4", "cp-hoanmy-5", "cp-hoanmy-6"] },
   { id: "ldy", type: "cat", brand: "LDY", imgs: ["cp-ldy-1", "cp-ldy-2", "cp-ldy-3", "cp-ldy-4", "cp-ldy-5", "cp-ldy-6"] },
-  { id: "bo-tinh-dau-nuoc-hoa", type: "cat", brand: "Thương hiệu mẫu", imgs: ["cp-tinhdau-1", "cp-tinhdau-2", "cp-tinhdau-3", "cp-tinhdau-4", "cp-tinhdau-5", "cp-tinhdau-6"] },
+  { id: "bo-tinh-dau-nuoc-hoa", type: "cat", brand: "Thương hiệu mẫu", sample: true, imgs: ["cp-tinhdau-1", "cp-tinhdau-2", "cp-tinhdau-3", "cp-tinhdau-4", "cp-tinhdau-5", "cp-tinhdau-6"] },
   { id: "judydoll", type: "cat", brand: "JUDYDOLL", imgs: ["cp-judydoll-1", "cp-judydoll-2", "cp-judydoll-3", "cp-judydoll-4", "cp-judydoll-5", "cp-judydoll-6", "cp-judydoll-7", "cp-judydoll-8"] },
   { id: "phuong-my-chi-lo-co", type: "cat", brand: "Phương Mỹ Chi", imgs: ["cp-phuongmychi-1", "cp-phuongmychi-2", "cp-phuongmychi-3", "cp-phuongmychi-4", "cp-phuongmychi-5", "cp-phuongmychi-6", "cp-phuongmychi-7", "cp-phuongmychi-8"] },
   { id: "new-balance-2002r", type: "life", brand: "Street Soul Sneakers", imgs: ["lp-1-1", "lp-1-2", "lp-1-3", "lp-1-4", "lp-1-5", "lp-1-6", "lp-1-7", "lp-1-8"] },
@@ -60,3 +64,18 @@ export const PROJECTS: Project[] = [
   { id: "new-balance-1906-phoi-xanh-mint", type: "cat", brand: "Street Soul Sneakers", client: "Street Soul Sneakers", imgs: ["tr-4-1", "tr-4-2", "tr-4-3", "tr-4-4"] },
   { id: "new-balance-2002r-phoi-navy", type: "cat", brand: "Street Soul Sneakers", client: "Street Soul Sneakers", imgs: ["tr-5-1", "tr-5-2", "tr-5-3", "tr-5-4"] },
 ];
+
+/** Projects shown in the home page hero slideshow, in order. */
+export const FEATURED: ProjectId[] = [
+  "dam-den-tre-vai-ben-cau-thang",
+  "new-balance-1906r",
+  "vay-cham-bi-nau-va-vay-den-dai",
+  "nike-p6000",
+  "vay-hoa-kem-dang-dai",
+  "timberland-moc-toe-va-heritage-mid",
+];
+
+/** Client shown for a project: explicit client, else the catalog default, else the brand. */
+export const projectClient = (p: Project) => p.client || (p.type === "cat" ? DEFAULT_CATALOG_CLIENT : p.brand);
+
+export const findProject = (id: string) => PROJECTS.find((p) => p.id === id);
