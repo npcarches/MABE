@@ -23,7 +23,6 @@ export const en: Messages = {
     "homeLabel": "MABE, back to home",
     "prev": "Previous",
     "next": "Next",
-    "nowShowing": "Now showing",
     "all": "All",
     "viewProjects": "View projects",
     "getQuote": "Get a quote",

@@ -26,22 +26,22 @@ interface HeroSliderProps {
 }
 
 /** Time each slide stays up, in ms. */
-const INTERVAL = 6000;
+const INTERVAL = 4000;
 
 /* eslint-disable @next/next/no-img-element -- pre-compressed WebP, static export */
 
 /**
- * Full-height hero with a crossfading project slideshow and a "now showing" caption.
+ * Full-height hero with a crossfading project slideshow, a "view project" link to the current slide and prev/pause/next buttons.
  * Auto-advance is driven by the progress bar's CSS animation (animationend → next slide), so pausing
  * the animation pauses the slideshow, and prefers-reduced-motion (no animation) means no autoplay.
- * Paused by the pause button, while a mouse hovers it, while it has focus, or while the tab is hidden.
+ * Paused by the pause button, while keyboard focus is inside it, or while the tab is hidden. It does not pause on
+ * hover: the hero fills the first screen, so the pointer is almost always over it.
  * Only the first photo loads at first paint; the next one is fetched once it has loaded, and shown slides keep theirs.
  */
 export function HeroSlider({ slides, children, eyebrow, label }: HeroSliderProps) {
   const { m } = useI18n();
   const [index, setIndex] = useState(0);
   const [stopped, setStopped] = useState(false);
-  const [hover, setHover] = useState(false);
   const [focus, setFocus] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [seen, setSeen] = useState<ReadonlySet<number>>(() => new Set([0]));
@@ -70,17 +70,15 @@ export function HeroSlider({ slides, children, eyebrow, label }: HeroSliderProps
   const go = (d: number) => show((index + d + count) % count);
   const current = slides[index];
   const next = (index + 1) % count;
-  const paused = stopped || hover || focus || hidden;
+  const paused = stopped || focus || hidden;
 
   return (
     <section
       className={paused ? "hs paused" : "hs"}
       aria-roledescription="carousel"
       aria-label={label}
-      // Pointer events with a mouse check: touch taps fire mouseenter without a matching mouseleave.
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setHover(false)}
-      onFocus={() => setFocus(true)}
+      // Keyboard focus only: a mouse click leaves focus on the clicked arrow, which should not stop the slideshow.
+      onFocus={(e) => e.target.matches(":focus-visible") && setFocus(true)}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocus(false);
       }}
@@ -121,12 +119,8 @@ export function HeroSlider({ slides, children, eyebrow, label }: HeroSliderProps
         </div>
         <div>{children}</div>
         <div className="hs-bottom">
-          <div />
-          <div className="hs-now" aria-live={paused ? "polite" : "off"}>
-            <span className="eyebrow">{m.common.nowShowing}</span>
-            <b>{current.title}</b>
-            <small>{current.meta}</small>
-            <Link className="text-link" href={current.href}>
+          <div className="hs-now">
+            <Link className="text-link" href={current.href} aria-label={`${m.projectsPage.viewProject}: ${current.title}`}>
               {m.projectsPage.viewProject} <span className="arrow">→</span>
             </Link>
             <div className="hs-ctrls">

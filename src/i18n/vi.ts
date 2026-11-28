@@ -22,7 +22,6 @@ export const vi = {
     "homeLabel": "MABE, về trang chủ",
     "prev": "Trước",
     "next": "Tiếp",
-    "nowShowing": "Đang chiếu",
     "all": "Tất cả",
     "viewProjects": "Xem dự án",
     "getQuote": "Nhận báo giá",
