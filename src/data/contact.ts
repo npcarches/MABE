@@ -18,18 +18,9 @@ export interface Person {
 
 export const PEOPLE: Person[] = [
   {
-    name: "Thành",
-    phone: "0703 897 267",
-    channels: [
-      { label: "Zalo", cls: "zalo", url: "https://zalo.me/0703897267" },
-      { label: "Telegram", cls: "tg", url: "https://t.me/+84703897267" },
-      { label: "WhatsApp", cls: "wa", url: "https://wa.me/84703897267" },
-    ],
-  },
-  {
-    name: "Như",
-    phone: "0828 823 623",
-    channels: [{ label: "Zalo", cls: "zalo", url: "https://zalo.me/0828823623" }],
+    name: "Hoa",
+    phone: "0389 716 296",
+    channels: [{ label: "Zalo", cls: "zalo", url: "https://zalo.me/0389716296" }],
   },
 ];
 
