@@ -5,11 +5,11 @@ import { useI18n } from "@/i18n/i18n-provider";
 import { href, projectHref, projectsHref } from "@/data/routes";
 import { PACKAGES } from "@/data/pricing";
 import { FEATURED, PROJECTS, PROJECT_TYPES, findProject } from "@/data/projects";
-import { EMAIL, PEOPLE } from "@/data/contact";
 import { HeroSlider, type HeroSlide } from "@/components/hero-slider";
 import { Marquee } from "@/components/marquee";
 import { Reveal } from "@/components/reveal";
 import { PartnersSection } from "@/components/partners-section";
+import { ContactChannels } from "@/components/contact-channels";
 import { LegacyHashRedirect } from "@/components/legacy-hash-redirect";
 import { pad2, typeLabels } from "@/i18n/labels";
 
@@ -67,7 +67,6 @@ export default function HomePage() {
       <section className="block">
         <div className="wrap">
           <Reveal className="sec-head">
-            <span className="eyebrow">{h.services.eyebrow}</span>
             <h2>{h.services.heading}</h2>
           </Reveal>
           <Reveal>
@@ -125,11 +124,8 @@ export default function HomePage() {
 
       <section className="block">
         <div className="wrap">
-          <Reveal>
-            <span className="eyebrow">{h.manifesto.eyebrow}</span>
-            <h2 className="manifesto">
-              {h.manifesto.a} <em>{h.manifesto.em}</em> <span className="arrow" aria-hidden="true">→</span> {h.manifesto.b}
-            </h2>
+          <Reveal className="sec-head">
+            <h2>{h.process.heading}</h2>
           </Reveal>
           <Reveal>
             <ol className="values">
@@ -151,27 +147,10 @@ export default function HomePage() {
 
       <PartnersSection />
 
-      <section className="block">
-        <div className="wrap">
-          <Reveal className="sec-head">
-            <span className="eyebrow">{h.faq.eyebrow}</span>
-            <h2>{h.faq.heading}</h2>
-          </Reveal>
-          <Reveal className="faq">
-            {h.faq.items.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <p className="faq-a">{f.a}</p>
-              </details>
-            ))}
-          </Reveal>
-        </div>
-      </section>
 
       <section className="big-cta">
         <div className="wrap">
           <Reveal>
-            <span className="eyebrow">{h.contact.eyebrow}</span>
             <h2 className="mega">
               {h.contact.a} <em>{h.contact.em}</em>
             </h2>
@@ -179,22 +158,13 @@ export default function HomePage() {
           <div className="big-cta-grid">
             <div>
               <p className="lead">{h.contact.body}</p>
-              <p style={{ marginTop: 20 }}>
-                <a className="text-link" href={`mailto:${EMAIL}`}>
-                  {EMAIL}
-                </a>
+              <p style={{ marginTop: 28 }}>
+                <Link className="btn line" href={href("lien-he")}>
+                  {h.contact.more} <span className="arrow">→</span>
+                </Link>
               </p>
             </div>
-            <div className="cta-row">
-              {PEOPLE.map((p) => (
-                <a key={p.phone} className="btn zalo" href={p.channels[0].url} target="_blank" rel="noopener">
-                  Zalo {p.name}
-                </a>
-              ))}
-              <Link className="btn line" href={href("lien-he")}>
-                {h.contact.more} <span className="arrow">→</span>
-              </Link>
-            </div>
+            <ContactChannels />
           </div>
         </div>
       </section>

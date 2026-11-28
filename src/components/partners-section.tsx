@@ -11,10 +11,7 @@ export function PartnersSection() {
     <section className="block soft">
       <div className="wrap">
         <Reveal className="sec-head row">
-          <div>
-            <span className="eyebrow">{m.home.partnersEyebrow}</span>
-            <h2 style={{ margin: 0 }}>{m.home.partnersHeading}</h2>
-          </div>
+          <h2 style={{ margin: 0 }}>{m.home.partnersHeading}</h2>
           <PartnerLogos />
         </Reveal>
       </div>

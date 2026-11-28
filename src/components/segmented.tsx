@@ -2,6 +2,8 @@
 
 import type { Messages } from "@/i18n/vi";
 import type { PricedService } from "@/data/pricing";
+import { PROJECT_TYPES, type ProjectType } from "@/data/projects";
+import { typeLabels } from "@/i18n/labels";
 
 interface SegmentedProps<V extends string> {
   /** Group label for screen readers. */
@@ -25,8 +27,14 @@ export function Segmented<V extends string>({ label, options, value, onChange, c
   );
 }
 
-/** The two services offered by the estimator and the process stepper. */
+/** The two priced services offered by the estimator. */
 export const serviceOptions = (m: Messages): { id: PricedService; label: string }[] => [
   { id: "look", label: m.common.lookbook },
   { id: "cat", label: m.common.catalog },
 ];
+
+/** All three services, for the process stepper. */
+export const processOptions = (m: Messages): { id: ProjectType; label: string }[] => {
+  const names = typeLabels(m);
+  return PROJECT_TYPES.map((id) => ({ id, label: names[id] }));
+};

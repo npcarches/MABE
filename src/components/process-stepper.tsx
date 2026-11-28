@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import { useI18n } from "@/i18n/i18n-provider";
 import { FLOW_IMAGES, type Service } from "@/data/flow";
 import { Img } from "./img";
-import { Segmented, serviceOptions } from "./segmented";
+import { Segmented, processOptions } from "./segmented";
 
 /** Time each step stays on screen before auto-advancing. */
 const STEP_MS = 6000;
@@ -87,7 +87,7 @@ export function ProcessStepper() {
       <Segmented
         className="seg seg-wrap"
         label={m.common.chooseService}
-        options={serviceOptions(m)}
+        options={processOptions(m)}
         value={svc}
         onChange={chooseService}
       />

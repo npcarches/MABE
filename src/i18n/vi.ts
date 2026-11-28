@@ -39,7 +39,7 @@ export const vi = {
   },
   "footer": {
     "tagline": "Chụp ảnh lookbook và catalog, TP.HCM",
-    "slogan": "Ảnh đẹp, bán được hàng.",
+    "slogan": "Chuẩn ảnh. Chuẩn chất. Chuẩn quy trình.",
     "services": "Dịch vụ",
     "pages": "Trang",
     "contact": "Liên hệ",
@@ -78,9 +78,9 @@ export const vi = {
     "title": "MABE | Chụp ảnh lookbook và catalog",
     "hero": {
       "eyebrow": "MABE Production · TP.HCM",
-      "line1": "Ảnh đẹp",
-      "line2": "bán được hàng.",
-      "lead": "MABE chụp ảnh lookbook và catalog cho thương hiệu thời trang và sản phẩm. Mỗi góc chụp nhắm vào điểm bán hàng của bạn, mỗi bức ảnh giữ đúng màu, chất liệu và phom dáng thật.",
+      "line1": "Ảnh chuẩn màu,",
+      "line2": "gu chuẩn riêng",
+      "lead": "MABE đồng hành cùng các thương hiệu thời trang và sản phẩm qua các gói chụp & quay lookbook, catalog. MABE là sự kết hợp giữa tư duy thương mại và tính chân thực: khai thác góc máy, tôn trọn điểm đắt giá nhất của sản phẩm, giữ nguyên bản màu thật, chất thật và form dáng chuẩn xác trên từng bức ảnh lẫn video.",
       "carouselLabel": "Dự án nổi bật"
     },
     "marquee": [
@@ -91,39 +91,35 @@ export const vi = {
       "TP.HCM"
     ],
     "services": {
-      "eyebrow": "Dịch vụ",
-      "heading": "Ba dịch vụ, một chuẩn hình ảnh.",
+      "heading": "Dịch vụ của MABE",
       "look": {
         "name": "Lookbook",
         "kw": "Concept · Người mẫu · Bối cảnh",
-        "desc": "Concept, bối cảnh, người mẫu và trang phục được phối hợp trước khi bấm máy, để cả bộ sưu tập kể cùng một câu chuyện."
+        "desc": "Xây dựng câu chuyện thương hiệu xuyên suốt cho bộ sưu tập từ concept, bối cảnh đến người mẫu. Tôn vinh trọn vẹn tinh thần thương hiệu và những chi tiết đắt giá của từng thiết kế."
       },
       "cat": {
         "name": "Catalog",
         "kw": "4 góc · 6 góc · Tách nền",
-        "desc": "Chụp hàng loạt, đồng nhất giữa các mã hàng, chính xác về màu sắc và chất liệu. Bạn gửi hàng về studio, MABE lo phần còn lại."
+        "desc": "Chụp đồng nhất cho toàn bộ danh mục sản phẩm, cam kết chuẩn xác từng gam màu, chất liệu và form dáng thật."
       },
       "life": {
         "name": "Lifestyle",
         "kw": "Sản phẩm · Phối đồ · Bối cảnh thật",
-        "desc": "Đặt sản phẩm vào bối cảnh và cách dùng thật, để khách hình dung được món đồ trong đời sống của họ."
+        "desc": "Đưa thiết kế vào không gian sống thường nhật một cách tự nhiên. Giúp khách hàng dễ dàng cảm nhận tính ứng dụng và thấy rõ món đồ thuộc về phong cách của chính họ."
       },
       "quote": "Báo giá theo dự án"
     },
     "stats": {
       "eyebrow": "Con số",
-      "projects": "Dự án trên portfolio",
+      "projects": "Dự án đã thực hiện",
       "brands": "Thương hiệu đồng hành",
-      "days": "Ngày làm việc để nhận ảnh",
+      "days": "Ngày hoàn thiện hậu kì",
       "revisions": "Lần chỉnh sửa miễn phí",
       "daysValue": "3–5",
       "revisionsValue": "2"
     },
-    "manifesto": {
-      "eyebrow": "Cách MABE làm việc",
-      "a": "Ảnh đẹp phải",
-      "em": "bán được",
-      "b": "hàng"
+    "process": {
+      "heading": "Quy trình làm việc"
     },
     "values": [
       {
@@ -144,38 +140,10 @@ export const vi = {
       }
     ],
     "partnersHeading": "Đối tác và thương hiệu đã đồng hành.",
-    "partnersEyebrow": "Đối tác",
-    "faq": {
-      "eyebrow": "FAQ",
-      "heading": "Câu hỏi thường gặp",
-      "items": [
-        {
-          "q": "Giá đã gồm VAT chưa, thanh toán thế nào?",
-          "a": "Giá chưa gồm VAT. Bạn cọc 50% để giữ lịch, 50% còn lại thanh toán khi đã nghiệm thu bộ ảnh."
-        },
-        {
-          "q": "Bao lâu thì nhận được ảnh?",
-          "a": "Ảnh hoàn thiện giao trong 3–5 ngày làm việc. Catalog có gói hỏa tốc nhận ảnh trong 24h; lookbook có ảnh gốc đã lọc trong 24h."
-        },
-        {
-          "q": "Nếu chưa ưng ảnh thì sao?",
-          "a": "Mọi gói đều có 2 lần chỉnh sửa miễn phí. Với catalog, MABE chụp thử 1 sản phẩm để bạn duyệt góc máy, ánh sáng và màu trước khi chụp cả lô."
-        },
-        {
-          "q": "Tôi không ở gần studio thì gửi hàng thế nào?",
-          "a": "Bạn gửi sản phẩm về studio, hoặc đặt lịch để ekip MABE đến chụp tại kho, showroom của bạn."
-        },
-        {
-          "q": "MABE có lo người mẫu, MUA, stylist không?",
-          "a": "Có. MABE đề xuất người mẫu, MUA và bối cảnh phù hợp concept. Người mẫu, MUA, stylist, video và chụp outdoor được báo giá riêng."
-        }
-      ]
-    },
     "contact": {
-      "eyebrow": "Liên hệ",
-      "a": "Chụp cùng",
+      "a": "Bắt đầu dự án cùng",
       "em": "MABE",
-      "body": "Nhắn Zalo hoặc để lại thông tin, MABE xác nhận lịch cho bạn.",
+      "body": "Chia sẻ ý tưởng của bạn qua Email hoặc các kênh liên hệ khác — MABE sẽ phản hồi trong vòng 24 giờ. Chúng mình luôn sẵn sàng đồng hành cùng bộ sưu tập tiếp theo của bạn.",
       "more": "Mọi kênh liên hệ"
     }
   },
@@ -505,11 +473,11 @@ export const vi = {
   },
   "flow": {
     "cat": {
-      "note": "Tiện lợi theo kiểu gửi hàng và chụp, đồng nhất giữa các mã hàng, chính xác về màu sắc và chất liệu.",
+      "note": "Quy trình tinh gọn 5 bước",
       "steps": [
         {
-          "label": "Chốt SKU và báo giá",
-          "title": "Chốt danh mục sản phẩm (SKU) và báo giá",
+          "label": "Xác nhận danh mục sản phẩm và báo giá",
+          "title": "Xác nhận danh mục sản phẩm và báo giá",
           "bullets": [
             "Bạn gửi danh sách sản phẩm (số mã, chất liệu đặc thù như kim loại, kính, vải tối màu) và chọn gói 4 góc, 6 góc hoặc tùy chỉnh.",
             "Thống nhất phông nền (trắng #FFFFFF, xám nhạt hoặc tách nền PNG) và xác nhận báo giá."
@@ -519,8 +487,8 @@ export const vi = {
           ]
         },
         {
-          "label": "Bàn giao, kiểm đếm",
-          "title": "Bàn giao và kiểm đếm sản phẩm",
+          "label": "Tiếp nhận sản phẩm và kiểm đếm",
+          "title": "Tiếp nhận sản phẩm và kiểm đếm",
           "bullets": [
             "Gửi sản phẩm về studio, hoặc đặt lịch ekip đến chụp tại kho, showroom.",
             "MABE quay video mở kiện, kiểm đếm, bảo quản, ủi phẳng trang phục, lau bụi và vân tay trên phụ kiện."
@@ -530,8 +498,8 @@ export const vi = {
           ]
         },
         {
-          "label": "Chụp mẫu, chụp loạt",
-          "title": "Chụp mẫu duyệt, rồi chụp hàng loạt",
+          "label": "Bấm máy sản xuất",
+          "title": "Bấm máy sản xuất",
           "bullets": [
             "MABE chụp thử 1 sản phẩm và gửi ngay để bạn duyệt góc máy, ánh sáng, độ chuẩn màu.",
             "Bạn đồng ý, ekip chụp đồng loạt các mã còn lại để cả bộ sưu tập đồng bộ 100%."
@@ -541,8 +509,8 @@ export const vi = {
           ]
         },
         {
-          "label": "Hậu kỳ chuẩn màu",
-          "title": "Hậu kỳ chuẩn màu và tách nền",
+          "label": "Lọc ảnh, hậu kỳ & cân chỉnh màu",
+          "title": "Lọc ảnh, hậu kỳ & cân chỉnh màu",
           "bullets": [
             "Cân bằng trắng theo màu thật, xóa bụi và vết xước nhỏ, crop đồng đều tỷ lệ khung hình.",
             "Gửi file trong 3–5 ngày làm việc, hoặc 24h với gói hỏa tốc."
@@ -553,8 +521,8 @@ export const vi = {
           ]
         },
         {
-          "label": "Bàn giao, hoàn trả",
-          "title": "Bàn giao file và hoàn trả sản phẩm",
+          "label": "Bàn giao & hoàn trả sản phẩm",
+          "title": "Bàn giao & hoàn trả sản phẩm",
           "bullets": [
             "Bạn nghiệm thu bộ ảnh, được chỉnh sửa miễn phí tối đa 2 lần, và thanh toán 50% còn lại.",
             "Nhận link file đặt tên, phân thư mục theo mã SKU. Sản phẩm được đóng gói hoàn trả nguyên vẹn."
@@ -567,11 +535,11 @@ export const vi = {
       ]
     },
     "look": {
-      "note": "Cần phối hợp chặt chẽ về concept, bối cảnh, người mẫu và trang phục trước khi bấm máy.",
+      "note": "Quy trình tinh gọn 5 bước",
       "steps": [
         {
-          "label": "Tiếp nhận, tư vấn",
-          "title": "Tiếp nhận yêu cầu và tư vấn giải pháp",
+          "label": "Tiếp nhận, trao đổi, tư vấn định hướng",
+          "title": "Tiếp nhận, trao đổi, tư vấn định hướng",
           "bullets": [
             "Trao đổi số look, tinh thần bộ sưu tập, ngân sách dự kiến và kênh bán chính (mạng xã hội, website hay sàn thương mại điện tử).",
             "Tư vấn gói phù hợp và chốt báo giá chi tiết."
@@ -581,8 +549,8 @@ export const vi = {
           ]
         },
         {
-          "label": "Tiền kỳ, chốt lịch",
-          "title": "Tiền kỳ và chốt lịch",
+          "label": "Lên ý tưởng, chốt thời gian thực hiện",
+          "title": "Lên ý tưởng, chốt thời gian thực hiện",
           "bullets": [
             "Đặt cọc để giữ lịch sản xuất.",
             "MABE lên moodboard (góc chụp, ánh sáng, dáng pose, tone màu), đề xuất người mẫu, MUA và bối cảnh, studio phù hợp.",
@@ -594,8 +562,8 @@ export const vi = {
           ]
         },
         {
-          "label": "Chụp tại hiện trường",
-          "title": "Sản xuất tại hiện trường",
+          "label": "Bấm máy sản xuất",
+          "title": "Bấm máy sản xuất",
           "bullets": [
             "Kiểm tra phom dáng, dựng ánh sáng, chụp thử màu và ánh sáng trước từng look.",
             "Bạn xem ảnh trực tiếp trên màn hình tại set, hoặc duyệt nhanh qua ảnh gửi online."
@@ -605,8 +573,8 @@ export const vi = {
           ]
         },
         {
-          "label": "Lọc ảnh, hậu kỳ",
-          "title": "Lọc ảnh và hậu kỳ chuyên sâu",
+          "label": "Lọc ảnh, hậu kỳ & cân chỉnh màu",
+          "title": "Lọc ảnh, hậu kỳ & cân chỉnh màu",
           "bullets": [
             "Trong 24h sau buổi chụp, bạn nhận toàn bộ ảnh đã lọc (file xem trước) để chọn tấm ưng ý.",
             "Cân màu chuẩn thực tế, retouch da, nắn phom trang phục theo số lượng trong gói."
@@ -617,11 +585,74 @@ export const vi = {
           ]
         },
         {
-          "label": "Nghiệm thu, bàn giao",
-          "title": "Nghiệm thu và bàn giao",
+          "label": "Nghiệm thu & bàn giao",
+          "title": "Nghiệm thu & bàn giao",
           "bullets": [
             "Kiểm tra bản hoàn thiện, được chỉnh sửa miễn phí tối đa 2 lần.",
             "Thanh toán 50% còn lại và nhận link tải trọn bộ file chất lượng cao, xuất sẵn các kích thước theo yêu cầu."
+          ],
+          "chips": [
+            "2 lần sửa miễn phí",
+            "Thanh toán 50% còn lại"
+          ]
+        }
+      ]
+    },
+    "life": {
+      "note": "Quy trình tinh gọn 5 bước",
+      "steps": [
+        {
+          "label": "Tiếp nhận, trao đổi, tư vấn định hướng",
+          "title": "Tiếp nhận, trao đổi, tư vấn định hướng",
+          "bullets": [
+            "Trao đổi số sản phẩm, phong cách thương hiệu, ngân sách dự kiến và kênh bán chính (mạng xã hội, website hay sàn thương mại điện tử).",
+            "Tư vấn hướng hình ảnh phù hợp và chốt báo giá theo dự án."
+          ],
+          "chips": [
+            "Báo giá theo dự án"
+          ]
+        },
+        {
+          "label": "Lên concept / bối cảnh",
+          "title": "Lên concept / bối cảnh",
+          "bullets": [
+            "Đặt cọc để giữ lịch sản xuất.",
+            "MABE lên moodboard (bối cảnh, đạo cụ, ánh sáng, tone màu), đề xuất địa điểm và người mẫu khi cần.",
+            "Bạn gửi sản phẩm về studio hoặc mang đến buổi chụp."
+          ],
+          "chips": [
+            "Cọc 50%",
+            "Moodboard"
+          ]
+        },
+        {
+          "label": "Bấm máy sản xuất",
+          "title": "Bấm máy sản xuất",
+          "bullets": [
+            "Dựng bối cảnh, ánh sáng và chụp thử trước từng sản phẩm.",
+            "Bạn xem ảnh trực tiếp tại set, hoặc duyệt nhanh qua ảnh gửi online."
+          ],
+          "chips": [
+            "Xem ảnh trực tiếp tại set"
+          ]
+        },
+        {
+          "label": "Lọc ảnh, hậu kỳ & cân chỉnh màu",
+          "title": "Lọc ảnh, hậu kỳ & cân chỉnh màu",
+          "bullets": [
+            "Lọc ảnh, cân màu chuẩn thực tế, retouch sản phẩm và bối cảnh.",
+            "Bàn giao bản hoàn thiện trong 3–5 ngày làm việc."
+          ],
+          "chips": [
+            "Hậu kỳ 3–5 ngày làm việc"
+          ]
+        },
+        {
+          "label": "Nghiệm thu & bàn giao",
+          "title": "Nghiệm thu & bàn giao",
+          "bullets": [
+            "Kiểm tra bản hoàn thiện, được chỉnh sửa miễn phí tối đa 2 lần.",
+            "Thanh toán 50% còn lại và nhận link tải trọn bộ file chất lượng cao."
           ],
           "chips": [
             "2 lần sửa miễn phí",

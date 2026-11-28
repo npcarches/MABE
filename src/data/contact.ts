@@ -35,3 +35,6 @@ export const PEOPLE: Person[] = [
 
 /** Floating Zalo button target. */
 export const MAIN_ZALO = PEOPLE[0].channels[0].url;
+
+/** Facebook page. Shown in the contact block once filled in, e.g. { name: "MABE Production", url: "https://facebook.com/..." }. */
+export const FACEBOOK: { name: string; url: string } | null = null;

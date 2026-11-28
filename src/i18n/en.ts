@@ -40,7 +40,7 @@ export const en: Messages = {
   },
   "footer": {
     "tagline": "Lookbook and catalog photography, Ho Chi Minh City",
-    "slogan": "Photos that sell.",
+    "slogan": "True photos. True quality. True process.",
     "services": "Services",
     "pages": "Pages",
     "contact": "Contact",
@@ -79,9 +79,9 @@ export const en: Messages = {
     "title": "MABE | Lookbook and catalog photography",
     "hero": {
       "eyebrow": "MABE Production · Ho Chi Minh City",
-      "line1": "Photos",
-      "line2": "that sell.",
-      "lead": "MABE shoots lookbook and catalog photos for fashion and product brands. Every angle targets your selling points, and every photo keeps the real color, material and silhouette.",
+      "line1": "True color,",
+      "line2": "true taste",
+      "lead": "MABE works with fashion and product brands through lookbook and catalog photo and video packages. MABE combines commercial thinking with honesty: choosing the angles that bring out a product's most valuable details, and keeping its real color, real material and exact fit in every photo and video.",
       "carouselLabel": "Featured projects"
     },
     "marquee": [
@@ -92,39 +92,35 @@ export const en: Messages = {
       "Ho Chi Minh City"
     ],
     "services": {
-      "eyebrow": "Services",
-      "heading": "Three services, one image standard.",
+      "heading": "MABE's services",
       "look": {
         "name": "Lookbook",
         "kw": "Concept · Models · Location",
-        "desc": "Concept, setting, models and outfits are coordinated before the shoot, so the whole collection tells one story."
+        "desc": "Building one brand story across the whole collection, from concept and setting to models. Celebrating the brand's spirit and the finest details of every design."
       },
       "cat": {
         "name": "Catalog",
         "kw": "4 angles · 6 angles · Cut-out",
-        "desc": "Batch shooting, consistent across SKUs, accurate in color and material. Send your products to the studio and MABE handles the rest."
+        "desc": "Consistent photos across your whole product range, with every shade, material and real fit reproduced exactly."
       },
       "life": {
         "name": "Lifestyle",
         "kw": "Product · Styling · Real settings",
-        "desc": "Products placed in real settings and real use, so customers can picture them in their own lives."
+        "desc": "Placing designs naturally into everyday living spaces, so customers can feel how they are used and see the piece as part of their own style."
       },
       "quote": "Quoted per project"
     },
     "stats": {
       "eyebrow": "In numbers",
-      "projects": "Projects in the portfolio",
+      "projects": "Projects completed",
       "brands": "Brands we have worked with",
-      "days": "Working days to delivery",
+      "days": "Days to finish post-production",
       "revisions": "Free revision rounds",
       "daysValue": "3–5",
       "revisionsValue": "2"
     },
-    "manifesto": {
-      "eyebrow": "How MABE works",
-      "a": "Beautiful photos must",
-      "em": "sell",
-      "b": "the product"
+    "process": {
+      "heading": "How we work"
     },
     "values": [
       {
@@ -145,38 +141,10 @@ export const en: Messages = {
       }
     ],
     "partnersHeading": "Partners and brands we have worked with.",
-    "partnersEyebrow": "Partners",
-    "faq": {
-      "eyebrow": "FAQ",
-      "heading": "Frequently asked questions",
-      "items": [
-        {
-          "q": "Do prices include VAT, and how do I pay?",
-          "a": "Prices exclude VAT. A 50% deposit holds your date; the other 50% is paid once you have approved the photos."
-        },
-        {
-          "q": "How soon do I get the photos?",
-          "a": "Finished photos are delivered in 3–5 working days. Catalog has an express option with photos in 24h; lookbook selects are sent within 24h."
-        },
-        {
-          "q": "What if I am not happy with the photos?",
-          "a": "Every package includes 2 free revision rounds. For catalog, MABE shoots one test product so you can approve angles, light and color before the full batch."
-        },
-        {
-          "q": "I am not near the studio. How do I send products?",
-          "a": "Ship your products to the studio, or book the MABE crew to shoot at your warehouse or showroom."
-        },
-        {
-          "q": "Can MABE arrange models, MUA and stylists?",
-          "a": "Yes. MABE suggests models, MUA and locations that fit the concept. Models, MUA, stylists, video and outdoor shoots are quoted separately."
-        }
-      ]
-    },
     "contact": {
-      "eyebrow": "Contact",
-      "a": "Let's",
-      "em": "shoot",
-      "body": "Message us on Zalo or leave your details, and MABE will confirm your schedule.",
+      "a": "Start your project with",
+      "em": "MABE",
+      "body": "Share your idea by email or any other channel and MABE will reply within 24 hours. We are always ready to work on your next collection.",
       "more": "All contact options"
     }
   },
@@ -506,11 +474,11 @@ export const en: Messages = {
   },
   "flow": {
     "cat": {
-      "note": "Convenient send-and-shoot service, consistent across SKUs, accurate in color and material.",
+      "note": "A lean 5-step process",
       "steps": [
         {
-          "label": "Confirm SKUs and quote",
-          "title": "Confirm the product list (SKU) and quote",
+          "label": "Confirm product list and quote",
+          "title": "Confirm product list and quote",
           "bullets": [
             "You send the product list (number of SKUs, special materials such as metal, glass, dark fabric) and choose a 4-angle, 6-angle or custom package.",
             "Agree on the background (white #FFFFFF, light gray or cut-out PNG) and confirm the quote."
@@ -520,8 +488,8 @@ export const en: Messages = {
           ]
         },
         {
-          "label": "Handover and count",
-          "title": "Product handover and count",
+          "label": "Receive and count products",
+          "title": "Receive and count products",
           "bullets": [
             "Send products to the studio, or book the crew to shoot at your warehouse or showroom.",
             "MABE films the unboxing, counts and stores the items, steams garments, and wipes dust and fingerprints off accessories."
@@ -531,8 +499,8 @@ export const en: Messages = {
           ]
         },
         {
-          "label": "Test shot, batch shoot",
-          "title": "Test shot for approval, then batch shooting",
+          "label": "Production shoot",
+          "title": "Production shoot",
           "bullets": [
             "MABE shoots 1 test product and sends it right away for you to approve the angle, lighting and color accuracy.",
             "Once you agree, the crew shoots the remaining SKUs together so the whole collection is 100% consistent."
@@ -542,8 +510,8 @@ export const en: Messages = {
           ]
         },
         {
-          "label": "True-color retouching",
-          "title": "True-color retouching and cut-outs",
+          "label": "Selection, retouching and color grading",
+          "title": "Selection, retouching and color grading",
           "bullets": [
             "White balance matched to real color, dust and minor scratch removal, uniform crop ratio.",
             "Files delivered in 3–5 working days, or 24h with the rush package."
@@ -554,8 +522,8 @@ export const en: Messages = {
           ]
         },
         {
-          "label": "Delivery and return",
-          "title": "File delivery and product return",
+          "label": "Delivery and product return",
+          "title": "Delivery and product return",
           "bullets": [
             "You approve the photos, get up to 2 free revisions, and pay the remaining 50%.",
             "You receive a link to files named and foldered by SKU. Products are repacked and returned intact."
@@ -568,11 +536,11 @@ export const en: Messages = {
       ]
     },
     "look": {
-      "note": "Requires close coordination on concept, setting, models and outfits before shooting.",
+      "note": "A lean 5-step process",
       "steps": [
         {
-          "label": "Intake and advice",
-          "title": "Intake of requirements and solution advice",
+          "label": "Intake, discussion and creative advice",
+          "title": "Intake, discussion and creative advice",
           "bullets": [
             "Discuss the number of looks, collection mood, planned budget and main sales channel (social media, website or e-commerce).",
             "Recommend a suitable package and confirm a detailed quote."
@@ -582,8 +550,8 @@ export const en: Messages = {
           ]
         },
         {
-          "label": "Pre-production, schedule",
-          "title": "Pre-production and scheduling",
+          "label": "Concept and scheduling",
+          "title": "Concept and scheduling",
           "bullets": [
             "Pay the deposit to hold the production slot.",
             "MABE builds a moodboard (angles, lighting, poses, color tone) and suggests suitable models, MUA, locations and studios.",
@@ -595,8 +563,8 @@ export const en: Messages = {
           ]
         },
         {
-          "label": "Shooting on location",
-          "title": "On-location production",
+          "label": "Production shoot",
+          "title": "Production shoot",
           "bullets": [
             "Check the fit, set up lighting, and shoot color and lighting tests before each look.",
             "You view photos live on a monitor on set, or approve quickly through photos sent online."
@@ -606,8 +574,8 @@ export const en: Messages = {
           ]
         },
         {
-          "label": "Selection and retouching",
-          "title": "Photo selection and in-depth retouching",
+          "label": "Selection, retouching and color grading",
+          "title": "Selection, retouching and color grading",
           "bullets": [
             "Within 24h after the shoot, you receive all selected photos (previews) to pick your favorites.",
             "True-to-life color grading, skin retouching and garment shaping according to the package quantity."
@@ -623,6 +591,69 @@ export const en: Messages = {
           "bullets": [
             "Review the finished version, with up to 2 free revisions.",
             "Pay the remaining 50% and receive a download link for the full set of high-quality files, pre-exported in the sizes you need."
+          ],
+          "chips": [
+            "2 free revisions",
+            "Pay the remaining 50%"
+          ]
+        }
+      ]
+    },
+    "life": {
+      "note": "A lean 5-step process",
+      "steps": [
+        {
+          "label": "Intake, discussion and creative advice",
+          "title": "Intake, discussion and creative advice",
+          "bullets": [
+            "We discuss the number of products, your brand style, budget and main sales channels (social media, website or marketplaces).",
+            "We suggest an image direction and confirm a project quote."
+          ],
+          "chips": [
+            "Quoted per project"
+          ]
+        },
+        {
+          "label": "Concept and setting",
+          "title": "Concept and setting",
+          "bullets": [
+            "A deposit holds your production date.",
+            "MABE builds a moodboard (setting, props, light, color tone) and suggests locations and models when needed.",
+            "You ship the products to the studio or bring them to the shoot."
+          ],
+          "chips": [
+            "50% deposit",
+            "Moodboard"
+          ]
+        },
+        {
+          "label": "Production shoot",
+          "title": "Production shoot",
+          "bullets": [
+            "We build the set and light, and test-shoot before each product.",
+            "You watch the photos live on set, or approve quickly from photos sent online."
+          ],
+          "chips": [
+            "Live preview on set"
+          ]
+        },
+        {
+          "label": "Selection, retouching and color grading",
+          "title": "Selection, retouching and color grading",
+          "bullets": [
+            "Selection, true-to-life color grading, product and set retouching.",
+            "Finished photos within 3–5 working days."
+          ],
+          "chips": [
+            "Post-production in 3–5 working days"
+          ]
+        },
+        {
+          "label": "Approval and delivery",
+          "title": "Approval and delivery",
+          "bullets": [
+            "Review the finished photos, with up to 2 free revision rounds.",
+            "Pay the remaining 50% and get a download link to the full high-resolution set."
           ],
           "chips": [
             "2 free revisions",
