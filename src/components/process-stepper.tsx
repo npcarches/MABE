@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { useI18n } from "@/i18n/i18n-provider";
-import { FLOW_IMAGES, type Service } from "@/data/flow";
+import { FLOW_BADGES, FLOW_IMAGES, type Service } from "@/data/flow";
 import { Img } from "./img";
 import { Segmented, processOptions } from "./segmented";
 
@@ -20,10 +20,11 @@ const subscribeReducedMotion = (onChange: () => void) => {
 const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches;
 
 /**
- * Five-step process walkthrough. Auto-advances every 6s with a progress bar, pauses while the
+ * Five-step process walkthrough. `compact` (home page) shows only the service tabs and the numbered
+ * steps with their key figures; the full version adds the detail stage below and auto-advances every 6s with a progress bar, pauses while the
  * pointer or focus is inside the stage, and stays still when the user prefers reduced motion.
  */
-export function ProcessStepper() {
+export function ProcessStepper({ compact = false }: { compact?: boolean }) {
   const { m } = useI18n();
   const [svc, setSvc] = useState<Service>("look");
   const [idx, setIdx] = useState(0);
@@ -57,16 +58,16 @@ export function ProcessStepper() {
     return () => clearTimeout(id);
   }, [swapping, idx]);
 
-  // Auto-advance countdown.
+  // Auto-advance countdown (full version only).
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || compact) return;
     const id = setTimeout(() => {
       if (pausedRef.current) setCycle((c) => c + 1);
       else go((idx + 1) % stepCount, true);
     }, STEP_MS);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `go` only reads state that is already a dependency
-  }, [svc, idx, cycle, reduce, stepCount]);
+  }, [svc, idx, cycle, reduce, stepCount, compact]);
 
   const chooseService = (s: Service) => {
     setSvc(s);
@@ -80,17 +81,11 @@ export function ProcessStepper() {
     setPaused(p);
   };
 
-  const fillWidth = `${(idx / (stepCount - 1)) * 100}%`;
+  const fillWidth = compact ? "100%" : `${(idx / (stepCount - 1)) * 100}%`;
 
   return (
     <>
-      <Segmented
-        className="seg seg-wrap"
-        label={m.common.chooseService}
-        options={processOptions(m)}
-        value={svc}
-        onChange={chooseService}
-      />
+      <Segmented className="seg seg-wrap" label={m.common.chooseService} options={processOptions(m)} value={svc} onChange={chooseService} />
       <p className="muted">{m.flow[svc].note}</p>
 
       <div className="stepper">
@@ -98,52 +93,63 @@ export function ProcessStepper() {
           <div className="track-line">
             <div className="fill" style={{ width: fillWidth }}></div>
           </div>
-          {steps.map((s, i) => (
-            <button
-              key={`${svc}-${i}`}
-              type="button"
-              className={i < idx ? "node done" : i === idx ? "node on" : "node"}
-              aria-label={`${m.common.step} ${i + 1}: ${s.label}`}
-              aria-current={i === idx ? "step" : undefined}
-              onClick={() => go(i, true)}
-            >
-              <span className="dot">{i + 1}</span>
-              <span className="lbl">{s.label}</span>
-            </button>
-          ))}
+          {steps.map((s, i) =>
+            compact ? (
+              <div key={`${svc}-${i}`} className="node done">
+                <span className="dot">{i + 1}</span>
+                <span className="lbl">{s.label}</span>
+                {FLOW_BADGES[i] && <span className="badge">{m.flowBadges[FLOW_BADGES[i]]}</span>}
+              </div>
+            ) : (
+              <button
+                key={`${svc}-${i}`}
+                type="button"
+                className={i < idx ? "node done" : i === idx ? "node on" : "node"}
+                aria-label={`${m.common.step} ${i + 1}: ${s.label}`}
+                aria-current={i === idx ? "step" : undefined}
+                onClick={() => go(i, true)}
+              >
+                <span className="dot">{i + 1}</span>
+                <span className="lbl">{s.label}</span>
+                {FLOW_BADGES[i] && <span className="badge">{m.flowBadges[FLOW_BADGES[i]]}</span>}
+              </button>
+            ),
+          )}
         </div>
-        <div
-          className={swapping ? "stage swap" : "stage"}
-          onMouseEnter={() => setPause(true)}
-          onMouseLeave={() => setPause(false)}
-          onFocus={() => setPause(true)}
-          onBlur={() => setPause(false)}
-        >
-          <div className="stage-text">
-            <h3>{`${m.common.step} ${shown + 1}: ${st.title}`}</h3>
-            <ul>
-              {st.bullets.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <div className="chips">
-              {st.chips.map((x) => (
-                <span className="chip" key={x}>
-                  {x}
-                </span>
-              ))}
+        {!compact && (
+          <div
+            className={swapping ? "stage swap" : "stage"}
+            onMouseEnter={() => setPause(true)}
+            onMouseLeave={() => setPause(false)}
+            onFocus={() => setPause(true)}
+            onBlur={() => setPause(false)}
+          >
+            <div className="stage-text">
+              <h3>{`${m.common.step} ${shown + 1}: ${st.title}`}</h3>
+              <ul>
+                {st.bullets.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <div className="chips">
+                {st.chips.map((x) => (
+                  <span className="chip" key={x}>
+                    {x}
+                  </span>
+                ))}
+              </div>
+              <div className={paused ? "timer paused" : "timer"}>
+                <i key={`${svc}-${idx}-${cycle}`} className="run" style={{ "--dur": `${STEP_MS}ms` } as CSSProperties}></i>
+              </div>
+              <div className="ctrls">
+                <span className="count">{`${shown + 1} / ${stepCount}`}</span>
+              </div>
             </div>
-            <div className={paused ? "timer paused" : "timer"}>
-              <i key={`${svc}-${idx}-${cycle}`} className="run" style={{ "--dur": `${STEP_MS}ms` } as CSSProperties}></i>
-            </div>
-            <div className="ctrls">
-              <span className="count">{`${shown + 1} / ${stepCount}`}</span>
+            <div className="stage-img">
+              <Img k={FLOW_IMAGES[svc][shown]} alt={st.title} sizes="(max-width: 960px) 100vw, 560px" />
             </div>
           </div>
-          <div className="stage-img">
-            <Img k={FLOW_IMAGES[svc][shown]} alt={st.title} sizes="(max-width: 960px) 100vw, 560px" />
-          </div>
-        </div>
+        )}
       </div>
     </>
   );

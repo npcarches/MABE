@@ -15,8 +15,11 @@ export type RouteId = (typeof ROUTES)[number]["id"];
 
 export const href = (id: RouteId) => ROUTES.find((r) => r.id === id)!.href;
 
-/** Detail page of one project (see app/du-an/[id]/page.tsx). */
-export const projectHref = (id: string) => `/du-an/${id}/`;
+/** Query parameter that opens one project's photo viewer on the project list. */
+export const VIEW_PARAM = "xem";
+
+/** Shareable link to one project: the project list with that project's photos open in the viewer. */
+export const projectHref = (id: string) => `/du-an/?${VIEW_PARAM}=${id}`;
 
 /** Project list, optionally opened on one type filter (look | cat | life). */
 export const projectsHref = (type?: ProjectType) => (type ? `/du-an/?type=${type}` : "/du-an/");

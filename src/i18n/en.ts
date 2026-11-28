@@ -57,18 +57,6 @@ export const en: Messages = {
     "lb-3-2": "Black off-shoulder dress leaning on the wall by the staircase, lookbook photo",
     "lb-3-3": "Black off-shoulder dress leaning on a railing, lookbook photo",
     "lb-3-4": "Black off-shoulder dress, leaning on the railing, lookbook photo",
-    "lb-4-1": "Beige off-shoulder dress by the staircase, lookbook photo",
-    "lb-4-2": "Beige off-shoulder dress, full length, lookbook photo",
-    "lb-4-3": "Beige off-shoulder dress, seated pose, lookbook photo",
-    "look-lrc-12": "Beige dress on a wooden staircase, lookbook photo",
-    "look-em-15": "Black flared dress, lookbook photo",
-    "look-lrc-17": "Small-floral dress against a cream wall, lookbook photo",
-    "look-em-13": "Cream long dress in a bright room, lookbook photo",
-    "look-em-2": "Light brown ruched dress on a white backdrop, lookbook photo",
-    "look-em-10": "Black halter dress against a cream wall, lookbook photo",
-    "look-em-18": "Pink halter dress on a beige backdrop, lookbook photo",
-    "look-em-4": "Black lace dress against a brown backdrop, lookbook photo",
-    "lb-1-5": "Long black dress against a cream wall holding a straw bag, lookbook photo",
     "lb-2-4": "Cream floral dress seen from behind beside pink orchids, lookbook photo",
     "tr-4-1": "Black sneaker with mint accents on a white background, catalog photo",
     "tr-3-1": "Brown Adidas Stadt sneaker on a blue box, catalog photo",
@@ -109,36 +97,30 @@ export const en: Messages = {
       },
       "quote": "Quoted per project"
     },
-    "stats": {
-      "eyebrow": "In numbers",
-      "projects": "Projects completed",
-      "brands": "Brands we have worked with",
-      "days": "Days to finish post-production",
-      "revisions": "Free revision rounds",
-      "daysValue": "3–5",
-      "revisionsValue": "2"
-    },
     "process": {
       "heading": "How we work"
     },
-    "values": [
-      {
-        "title": "Aesthetics that drive conversion",
-        "body": "Every angle and setting highlights your unique selling point (USP), pushing customers to buy rather than just looking pretty."
-      },
-      {
-        "title": "Honest and accurate",
-        "body": "Faithful color, material and fit, reducing returns and misleading feedback on e-commerce platforms and social media."
-      },
-      {
-        "title": "Optimized collection cost",
-        "body": "Flexible production advice for each stage of your brand, for the best return on every budget."
-      },
-      {
-        "title": "Lean, professional process",
-        "body": "Simplified from product intake and pre-production to post-production and delivery, saving you time and worry."
-      }
-    ],
+    "outcomes": {
+      "heading": "Expected results",
+      "items": [
+        {
+          "title": "Aesthetics that drive conversion",
+          "body": "Every angle and setting highlights your unique selling point (USP), pushing customers to buy rather than just looking pretty."
+        },
+        {
+          "title": "Honest and accurate",
+          "body": "Faithful color, material and fit, reducing returns and misleading feedback on e-commerce platforms and social media."
+        },
+        {
+          "title": "Optimized collection cost",
+          "body": "Flexible production advice for each stage of your brand, for the best return on every budget."
+        },
+        {
+          "title": "Lean, professional process",
+          "body": "Simplified from product intake and pre-production to post-production and delivery, saving you time and worry."
+        }
+      ]
+    },
     "partnersHeading": "Partners and brands we have worked with.",
     "contact": {
       "a": "Start your project with",
@@ -154,21 +136,10 @@ export const en: Messages = {
     "featured": "Featured projects",
     "filterLabel": "Filter projects",
     "viewProject": "View project",
-    "viewPhoto": "View photo",
-    "client": "Client",
-    "industry": "Industry",
-    "challenge": "Challenge",
-    "request": "Special requirements",
-    "copyright": "Photos were shot by MABE and the copyright belongs to the client above.",
     "all": "All",
-    "backToAll": "All projects",
-    "prevProject": "Previous project",
-    "nextProject": "Next project",
-    "approach": "Approach",
-    "result": "Result",
     "photoOf": "Photo {n} of {total}",
-    "quoteHeading": "Want a set like this?",
-    "moreProjects": "More projects"
+    "copyLink": "Copy project link",
+    "linkCopied": "Link copied"
   },
   "pricing": {
     "title": "Pricing | MABE",
@@ -181,30 +152,56 @@ export const en: Messages = {
       "photos": "Total photos",
       "cta": "Message MABE to confirm the price",
       "deposit": "50% deposit to hold your slot:",
+      "longTerm": "Long-term contract, 3 months or more",
+      "minQty": "Minimum {n} {unit}s per booking.",
+      "discount": {
+        "volume": "Volume discount",
+        "longTerm": "Long-term discount"
+      },
       "look": {
         "qty": "Number of looks",
         "tier": "Lookbook package",
-        "note": "From 15–20 looks, tiered discounts apply in the Custom package. Models, MUA, stylist, video and outdoor shoots are quoted separately."
+        "note": "Volume discounts (from 15 looks) and long-term discounts (from 3 months) are explained in the Discounts section below. Models, MUA, stylist, video and outdoor shoots are quoted separately."
       },
       "cat": {
         "qty": "Number of products (SKU)",
         "tier": "Shooting package",
-        "note": "From 20 products, MABE offers a special discount in the Custom package. This package, rush delivery and special techniques are quoted separately."
+        "note": "Long-term contracts of 3 months or more get a 15% discount. The Custom package, rush delivery and special techniques are quoted separately."
       }
+    },
+    "discount": {
+      "heading": "Discounts",
+      "sub": "Applied to list prices, excluding VAT.",
+      "from": "From",
+      "months": "months",
+      "volume": {
+        "title": "By volume",
+        "sub": "Counted per lookbook shoot."
+      },
+      "longTerm": {
+        "title": "Long-term contract",
+        "sub": "Long-term subscription, for every service."
+      },
+      "formula": {
+        "title": "How it is calculated",
+        "expression": "Total = Quantity × Package price × (1 − discount)",
+        "example": "Example"
+      },
+      "noStack": "The two discounts do not stack: when you qualify for both, the higher one applies."
     },
     "tiers": {
       "standard": "Standard",
       "advanced": "Advanced",
       "custom": "Custom",
       "customPrice": "Custom quote",
-      "popular": "Best seller",
+      "popular": "Best value",
       "chooseStandard": "Choose Standard",
       "chooseAdvanced": "Choose Advanced",
       "getQuote": "Get a quote"
     },
     "look": {
       "title": "Lookbook",
-      "sub": "Priced by number of looks.",
+      "sub": "Priced by number of looks, minimum 5 looks per booking.",
       "for": {
         "standard": "For collections that need clean, on-brand photos at an optimized cost.",
         "advanced": "More angles for websites, social media and marketplaces.",
@@ -312,8 +309,8 @@ export const en: Messages = {
     }
   },
   "projects": {
-    "vay-cham-bi-nau-va-vay-den-dai": {
-      "title": "Brown polka-dot dress and long black dress",
+    "vay-cham-bi-nau": {
+      "title": "Brown polka-dot dress",
       "industry": "Fashion",
       "challenge": "Needs photos that show the dress silhouette clearly with a light, summery mood."
     },
@@ -327,10 +324,65 @@ export const en: Messages = {
       "industry": "Fashion",
       "challenge": "Black dresses lose detail in the shadows, so the fit and fabric must stay clear."
     },
-    "dam-be-tre-vai-ben-cau-thang": {
-      "title": "Beige off-shoulder dress by the staircase",
+    "dam-den-ngan-co-yem-dinh-da": {
+      "title": "Short black halter dress with beaded trim",
       "industry": "Fashion",
-      "challenge": "Beige tones tend to wash out, so the fabric color and dress shape must be kept accurate."
+      "challenge": "Small beads on black fabric need to sparkle without blowing out."
+    },
+    "dam-ren-den-dai-truoc-rem-nhung": {
+      "title": "Long black lace dress against green velvet curtains",
+      "industry": "Fashion",
+      "challenge": "Sheer black lace needs a visible pattern and the full sweep of the skirt."
+    },
+    "dam-den-lech-vai-tay-voan": {
+      "title": "Black one-shoulder dress with a sheer sleeve",
+      "industry": "Fashion",
+      "challenge": "A sheer sleeve against a yellow wall; the fabric's transparency and the ruched bodice must stay visible."
+    },
+    "vay-xanh-nhat-trong-san-vuon": {
+      "title": "Pale blue dress in the garden",
+      "industry": "Fashion",
+      "challenge": "Shot outdoors among greenery, the dress must not pick up a green cast."
+    },
+    "croptop-den-va-quan-ong-loe": {
+      "title": "Black crop top and flared trousers",
+      "industry": "Fashion",
+      "challenge": "A black outfit in a sunlit room; the trouser cut and belt detail need to read clearly."
+    },
+    "dam-do-do-nhun-than": {
+      "title": "Ruched burgundy dress",
+      "industry": "Fashion",
+      "challenge": "The ruching needs depth and the burgundy must not look flat."
+    },
+    "dam-xanh-ngoc-nhun-than": {
+      "title": "Ruched teal dress",
+      "industry": "Fashion",
+      "challenge": "The dress stands beside a door of the same teal; the exact shade and the brooch detail must hold."
+    },
+    "vay-lua-xanh-nhat-dang-dai": {
+      "title": "Long pale blue satin dress",
+      "industry": "Fashion",
+      "challenge": "Satin glares easily; the tonal pattern and drape must stay visible."
+    },
+    "dam-tim-co-yem": {
+      "title": "Lilac halter dress",
+      "industry": "Fashion",
+      "challenge": "Lilac satin shifts tone between sun and shade on the stone stairs."
+    },
+    "ao-den-sat-nach-va-chan-vay-dai": {
+      "title": "Black sleeveless top and long skirt",
+      "industry": "Fashion",
+      "challenge": "A black outfit against a deep red-orange backdrop needs clear separation from the background."
+    },
+    "dam-do-lech-vai-khoet-eo": {
+      "title": "Red one-shoulder cut-out dress",
+      "industry": "Fashion",
+      "challenge": "The waist cut-out and metal ring need to show on a fitted silhouette."
+    },
+    "set-den-lech-vai-khoet-eo": {
+      "title": "Black one-shoulder cut-out set",
+      "industry": "Fashion",
+      "challenge": "Black on grey and metal; the fabric texture and ring detail must stay clear."
     },
     "whoau": {
       "title": "WHOAU",
@@ -471,6 +523,10 @@ export const en: Messages = {
       "request": "The products are in like-new condition, so keep retouching minimal and preserve color and condition as faithfully to reality as possible."
     }
   },
+  "flowBadges": {
+    "days": "Photos in 3–5 days",
+    "revisions": "2 revisions"
+  },
   "flow": {
     "cat": {
       "note": "A lean 5-step process",
@@ -516,7 +572,7 @@ export const en: Messages = {
             "Files delivered in 3–5 working days, or 24h with the rush package."
           ],
           "chips": [
-            "3–5 working days",
+            "Photos in 3–5 days",
             "24h rush"
           ]
         },
@@ -524,11 +580,11 @@ export const en: Messages = {
           "label": "Delivery and product return",
           "title": "Delivery and product return",
           "bullets": [
-            "You approve the photos, get up to 2 free revisions, and pay the remaining 50%.",
+            "You approve the photos, get up to 2 revisions, and pay the remaining 50%.",
             "You receive a link to files named and foldered by SKU. Products are repacked and returned intact."
           ],
           "chips": [
-            "2 free revisions",
+            "2 revisions",
             "Pay the remaining 50%"
           ]
         }
@@ -581,18 +637,18 @@ export const en: Messages = {
           ],
           "chips": [
             "Selects within 24h",
-            "Retouching in 3–5 working days"
+            "Photos in 3–5 days"
           ]
         },
         {
           "label": "Approval and delivery",
           "title": "Approval and delivery",
           "bullets": [
-            "Review the finished version, with up to 2 free revisions.",
+            "Review the finished version, with up to 2 revisions.",
             "Pay the remaining 50% and receive a download link for the full set of high-quality files, pre-exported in the sizes you need."
           ],
           "chips": [
-            "2 free revisions",
+            "2 revisions",
             "Pay the remaining 50%"
           ]
         }
@@ -644,18 +700,18 @@ export const en: Messages = {
             "Finished photos within 3–5 working days."
           ],
           "chips": [
-            "Post-production in 3–5 working days"
+            "Photos in 3–5 days"
           ]
         },
         {
           "label": "Approval and delivery",
           "title": "Approval and delivery",
           "bullets": [
-            "Review the finished photos, with up to 2 free revision rounds.",
+            "Review the finished photos, with up to 2 revision rounds.",
             "Pay the remaining 50% and get a download link to the full high-resolution set."
           ],
           "chips": [
-            "2 free revisions",
+            "2 revisions",
             "Pay the remaining 50%"
           ]
         }

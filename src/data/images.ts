@@ -3,7 +3,9 @@
 
 export const imageSmall = (key: string) => `/images/${key}-600.webp`;
 export const imageLarge = (key: string) => `/images/${key}-1400.webp`;
-export const imageSrcSet = (key: string) => `${imageSmall(key)} 600w, ${imageLarge(key)} 1400w`;
+/** Up to 2400px wide; masters narrower than that (catalog, lifestyle) get a same-size copy. */
+export const imageXL = (key: string) => `/images/${key}-2400.webp`;
+export const imageSrcSet = (key: string) => `${imageSmall(key)} 600w, ${imageLarge(key)} 1400w, ${imageXL(key)} 2400w`;
 
 /** Client logos are exported once at 400px wide. */
 export const logoSrc = (name: string) => `/images/${name}.webp`;

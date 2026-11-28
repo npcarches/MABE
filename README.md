@@ -80,7 +80,7 @@ MABE/
 ├── public/
 │   ├── images/             Ảnh WebP dùng trên web (tự tạo khi build, không lưu trong git)
 │   └── logo/               Bộ logo MABE production (SVG)
-├── media-src/images/       Ảnh gốc JPG/PNG (không đưa lên web)
+├── media-src/images/       Ảnh gốc JPG/PNG (không đưa lên web), chia thư mục: catalog/ lookbook/ lifestyle/ logos/
 ├── scripts/                Script nén ảnh
 └── docs/                   Tài liệu dự án (brief)
 ```
@@ -89,14 +89,14 @@ MABE/
 
 - **Chữ trên web (mọi trang):** `src/i18n/vi.ts` (tiếng Việt) và `src/i18n/en.ts` (tiếng Anh). Hai file có cùng cấu trúc, mỗi trang một nhóm (`home`, `pricing`, `contact`…).
 - **Giá và số ảnh mỗi gói:** `src/data/pricing.ts`. Một chỗ duy nhất, tự cập nhật bảng giá, phần giá ở trang chủ và công cụ tính chi phí. Giá tự định dạng theo ngôn ngữ (600.000đ / 600,000 VND).
-- **Dự án:** cấu trúc (loại, thương hiệu, danh sách ảnh) ở `src/data/projects.ts`; tên, lĩnh vực, thử thách ở `projects` trong `vi.ts`/`en.ts`, cùng `id`. Thêm dự án = thêm 1 dòng vào `projects.ts` và 1 mục vào cả hai file ngôn ngữ. Logo đối tác ở `app/du-an/page.tsx`.
+- **Dự án:** cấu trúc (loại, thương hiệu, danh sách ảnh) ở `src/data/projects.ts`; tên dự án (cùng lĩnh vực, thử thách, hiện chưa hiển thị trên web) ở `projects` trong `vi.ts`/`en.ts`, cùng `id`. Thêm dự án = thêm 1 dòng vào `projects.ts` và 1 mục vào cả hai file ngôn ngữ. Logo đối tác ở `app/du-an/page.tsx`.
 - **Quy trình 5 bước:** chữ ở `flow` trong `vi.ts`/`en.ts`, ảnh từng bước ở `src/data/flow.ts`.
 - **Liên hệ:** `src/data/contact.ts` (số điện thoại, Zalo, Telegram, WhatsApp, email, Instagram), dùng chung cho trang Liên hệ và footer.
 
 ## Thêm hoặc thay ảnh
 
-1. Bỏ ảnh JPG vào `media-src/images/`, đặt tên không dấu, ví dụ `lb-5-1.jpg` (cạnh dài khoảng 1400px).
-2. Chạy `npm run images` để xem ở máy (khi build, việc này tự chạy). Mỗi ảnh tạo 2 bản WebP: `lb-5-1-600.webp` (ảnh nhỏ) và `lb-5-1-1400.webp` (ảnh lớn).
+1. Bỏ ảnh JPG vào thư mục con phù hợp của `media-src/images/` (`catalog/`, `lookbook/`, `lifestyle/`), đặt tên không dấu, ví dụ `lb-5-1.jpg` (cạnh dài 1400–2400px).
+2. Chạy `npm run images` để xem ở máy (khi build, việc này tự chạy). Mỗi ảnh tạo 3 bản WebP: `lb-5-1-600.webp` (ảnh nhỏ), `lb-5-1-1400.webp` (ảnh lớn) và `lb-5-1-2400.webp` (màn hình retina, xem phóng to).
 3. Dùng tên ảnh không đuôi (`lb-5-1`) trong code hoặc dữ liệu, ví dụ trong mảng `imgs` của dự án.
 
 ## Ngôn ngữ (VI | EN)

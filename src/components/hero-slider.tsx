@@ -14,6 +14,8 @@ export interface HeroSlide {
   /** Small line under the title, e.g. "Em Tấm · Lookbook". */
   meta: string;
   href: string;
+  /** Click handler for the "view project" link, e.g. to open the photo viewer instead of navigating. */
+  onOpen?: (e: React.MouseEvent) => void;
 }
 
 interface HeroSliderProps {
@@ -120,7 +122,7 @@ export function HeroSlider({ slides, children, eyebrow, label }: HeroSliderProps
         <div>{children}</div>
         <div className="hs-bottom">
           <div className="hs-now">
-            <Link className="text-link" href={current.href} aria-label={`${m.projectsPage.viewProject}: ${current.title}`}>
+            <Link className="text-link" href={current.href} onClick={current.onOpen} aria-label={`${m.projectsPage.viewProject}: ${current.title}`}>
               {m.projectsPage.viewProject} <span className="arrow">→</span>
             </Link>
             <div className="hs-ctrls">

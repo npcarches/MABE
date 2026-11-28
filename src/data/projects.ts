@@ -23,22 +23,28 @@ export interface Project {
   type: ProjectType;
   /** Brand name (not translated). */
   brand: string;
-  /** Overrides the client shown on the project page. */
-  client?: string;
   /** MABE's own sample set, not a client brand (left out of the brand count). */
   sample?: true;
   /** Image keys (see src/data/images.ts). The first one is the card cover. */
   imgs: string[];
 }
 
-/** Client shown for catalog projects without an explicit client. */
-export const DEFAULT_CATALOG_CLIENT = "Vietpacking Plus";
-
 export const PROJECTS: Project[] = [
-  { id: "vay-cham-bi-nau-va-vay-den-dai", type: "look", brand: "Em Tấm", imgs: ["lb-1-1", "lb-1-2", "lb-1-3", "lb-1-4", "lb-1-5", "lb-1-6"] },
-  { id: "vay-hoa-kem-dang-dai", type: "look", brand: "Em Tấm", imgs: ["lb-2-1", "lb-2-2", "lb-2-3", "lb-2-4", "lb-2-5"] },
-  { id: "dam-den-tre-vai-ben-cau-thang", type: "look", brand: "Em Tấm", imgs: ["lb-3-1", "lb-3-2", "lb-3-3", "lb-3-4", "lb-3-5", "lb-3-6"] },
-  { id: "dam-be-tre-vai-ben-cau-thang", type: "look", brand: "Em Tấm", imgs: ["lb-4-1", "lb-4-2", "lb-4-3", "lb-4-4"] },
+  { id: "vay-cham-bi-nau", type: "look", brand: "Em Tấm", imgs: ["lb-1-1", "lb-1-2", "lb-1-3", "lb-1-4"] },
+  { id: "vay-hoa-kem-dang-dai", type: "look", brand: "Em Tấm", imgs: ["lb-2-1", "lb-2-2", "lb-2-3", "lb-2-4"] },
+  { id: "dam-den-tre-vai-ben-cau-thang", type: "look", brand: "Em Tấm", imgs: ["lb-3-1", "lb-3-2", "lb-3-3", "lb-3-4"] },
+  { id: "dam-den-ngan-co-yem-dinh-da", type: "look", brand: "Em Tấm", imgs: ["lb-4-1", "lb-4-2", "lb-4-3", "lb-4-4", "lb-4-5", "lb-4-6"] },
+  { id: "dam-ren-den-dai-truoc-rem-nhung", type: "look", brand: "Em Tấm", imgs: ["lb-5-1", "lb-5-2", "lb-5-3", "lb-5-4", "lb-5-5", "lb-5-6"] },
+  { id: "dam-den-lech-vai-tay-voan", type: "look", brand: "Em Tấm", imgs: ["lb-6-1", "lb-6-2", "lb-6-3", "lb-6-4", "lb-6-5", "lb-6-6"] },
+  { id: "vay-xanh-nhat-trong-san-vuon", type: "look", brand: "Em Tấm", imgs: ["lb-7-1", "lb-7-2", "lb-7-3", "lb-7-4"] },
+  { id: "croptop-den-va-quan-ong-loe", type: "look", brand: "Em Tấm", imgs: ["lb-8-1", "lb-8-2", "lb-8-3", "lb-8-4"] },
+  { id: "dam-do-do-nhun-than", type: "look", brand: "Em Tấm", imgs: ["lb-9-1", "lb-9-2", "lb-9-3", "lb-9-4"] },
+  { id: "dam-xanh-ngoc-nhun-than", type: "look", brand: "Em Tấm", imgs: ["lb-10-1", "lb-10-2", "lb-10-3", "lb-10-4"] },
+  { id: "vay-lua-xanh-nhat-dang-dai", type: "look", brand: "Em Tấm", imgs: ["lb-11-1", "lb-11-2", "lb-11-3", "lb-11-4"] },
+  { id: "dam-tim-co-yem", type: "look", brand: "Em Tấm", imgs: ["lb-12-1", "lb-12-2", "lb-12-3", "lb-12-4"] },
+  { id: "ao-den-sat-nach-va-chan-vay-dai", type: "look", brand: "Em Tấm", imgs: ["lb-13-1", "lb-13-2", "lb-13-3", "lb-13-4"] },
+  { id: "dam-do-lech-vai-khoet-eo", type: "look", brand: "Em Tấm", imgs: ["lb-14-1", "lb-14-2", "lb-14-3", "lb-14-4"] },
+  { id: "set-den-lech-vai-khoet-eo", type: "look", brand: "Em Tấm", imgs: ["lb-15-1", "lb-15-2", "lb-15-3", "lb-15-4"] },
   { id: "whoau", type: "cat", brand: "WHOAU", imgs: ["cp-whoau-1", "cp-whoau-2", "cp-whoau-3", "cp-whoau-4", "cp-whoau-5", "cp-whoau-6"] },
   { id: "steel", type: "cat", brand: "Steel", imgs: ["cp-steel-1", "cp-steel-2", "cp-steel-3", "cp-steel-4", "cp-steel-5", "cp-steel-6"] },
   { id: "gemgarden", type: "cat", brand: "Gemgarden", imgs: ["cp-gemgarden-1", "cp-gemgarden-2", "cp-gemgarden-3", "cp-gemgarden-4", "cp-gemgarden-5", "cp-gemgarden-6"] },
@@ -58,24 +64,22 @@ export const PROJECTS: Project[] = [
   { id: "mizuno-racer-s", type: "life", brand: "Street Soul Sneakers", imgs: ["lp-9-1", "lp-9-2", "lp-9-3", "lp-9-4"] },
   { id: "nike-p6000", type: "life", brand: "Street Soul Sneakers", imgs: ["lp-10-1", "lp-10-2", "lp-10-3", "lp-10-4", "lp-10-5", "lp-10-6", "lp-10-7"] },
   { id: "timberland-moc-toe-va-heritage-mid", type: "life", brand: "Street Soul Sneakers", imgs: ["lp-11-1", "lp-11-2", "lp-11-3", "lp-11-4", "lp-11-5", "lp-11-6"] },
-  { id: "eider-safety-boot-boa", type: "cat", brand: "Street Soul Sneakers", client: "Street Soul Sneakers", imgs: ["tr-1-1", "tr-1-2", "tr-1-3", "tr-1-4", "tr-1-5"] },
-  { id: "oboz-bridger-mid-waterproof", type: "cat", brand: "Street Soul Sneakers", client: "Street Soul Sneakers", imgs: ["tr-2-1", "tr-2-2", "tr-2-3", "tr-2-4"] },
-  { id: "adidas-stadt-va-gazelle", type: "cat", brand: "Street Soul Sneakers", client: "Street Soul Sneakers", imgs: ["tr-3-1", "tr-3-2", "tr-3-3", "tr-3-4", "tr-3-5", "tr-3-6"] },
-  { id: "new-balance-1906-phoi-xanh-mint", type: "cat", brand: "Street Soul Sneakers", client: "Street Soul Sneakers", imgs: ["tr-4-1", "tr-4-2", "tr-4-3", "tr-4-4"] },
-  { id: "new-balance-2002r-phoi-navy", type: "cat", brand: "Street Soul Sneakers", client: "Street Soul Sneakers", imgs: ["tr-5-1", "tr-5-2", "tr-5-3", "tr-5-4"] },
+  { id: "eider-safety-boot-boa", type: "cat", brand: "Street Soul Sneakers", imgs: ["tr-1-1", "tr-1-2", "tr-1-3", "tr-1-4", "tr-1-5"] },
+  { id: "oboz-bridger-mid-waterproof", type: "cat", brand: "Street Soul Sneakers", imgs: ["tr-2-1", "tr-2-2", "tr-2-3", "tr-2-4"] },
+  { id: "adidas-stadt-va-gazelle", type: "cat", brand: "Street Soul Sneakers", imgs: ["tr-3-1", "tr-3-2", "tr-3-3", "tr-3-4", "tr-3-5", "tr-3-6"] },
+  { id: "new-balance-1906-phoi-xanh-mint", type: "cat", brand: "Street Soul Sneakers", imgs: ["tr-4-1", "tr-4-2", "tr-4-3", "tr-4-4"] },
+  { id: "new-balance-2002r-phoi-navy", type: "cat", brand: "Street Soul Sneakers", imgs: ["tr-5-1", "tr-5-2", "tr-5-3", "tr-5-4"] },
 ];
 
-/** Projects shown in the home page hero slideshow, in order. */
+/** Projects shown in the home page hero slideshow, in order. Lookbook only: other types are skipped on the home page. */
 export const FEATURED: ProjectId[] = [
+  "dam-ren-den-dai-truoc-rem-nhung",
+  "dam-den-ngan-co-yem-dinh-da",
   "dam-den-tre-vai-ben-cau-thang",
-  "new-balance-1906r",
-  "vay-cham-bi-nau-va-vay-den-dai",
-  "nike-p6000",
-  "vay-hoa-kem-dang-dai",
-  "timberland-moc-toe-va-heritage-mid",
+  "dam-xanh-ngoc-nhun-than",
+  "vay-lua-xanh-nhat-dang-dai",
+  "dam-do-lech-vai-khoet-eo",
 ];
 
-/** Client shown for a project: explicit client, else the catalog default, else the brand. */
-export const projectClient = (p: Project) => p.client || (p.type === "cat" ? DEFAULT_CATALOG_CLIENT : p.brand);
 
 export const findProject = (id: string) => PROJECTS.find((p) => p.id === id);

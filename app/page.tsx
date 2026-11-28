@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useI18n } from "@/i18n/i18n-provider";
 import { href, projectHref, projectsHref } from "@/data/routes";
 import { PACKAGES } from "@/data/pricing";
-import { FEATURED, PROJECTS, PROJECT_TYPES, findProject } from "@/data/projects";
+import { FEATURED, PROJECT_TYPES, findProject } from "@/data/projects";
 import { HeroSlider, type HeroSlide } from "@/components/hero-slider";
 import { Marquee } from "@/components/marquee";
 import { Reveal } from "@/components/reveal";
@@ -12,30 +12,21 @@ import { PartnersSection } from "@/components/partners-section";
 import { ContactChannels } from "@/components/contact-channels";
 import { LegacyHashRedirect } from "@/components/legacy-hash-redirect";
 import { pad2, typeLabels } from "@/i18n/labels";
-
-/** Counted from the portfolio data, so they stay true as projects are added. */
-const PROJECT_COUNT = PROJECTS.length;
-const BRAND_COUNT = new Set(PROJECTS.filter((p) => !p.sample).map((p) => p.brand)).size;
-
+import { useProjectViewer } from "@/components/project-viewer";
+import { ProcessStepper } from "@/components/process-stepper";
 
 export default function HomePage() {
   const { m, vnd } = useI18n();
   const h = m.home;
   const typeName = typeLabels(m);
+  const { openOnClick, viewer } = useProjectViewer();
 
   const slides: HeroSlide[] = FEATURED.flatMap((id) => {
     const p = findProject(id);
-    if (!p) return [];
+    if (!p || p.type !== "look") return [];
     const t = m.projects[id];
-    return [{ img: p.imgs[0], alt: t.title, title: t.title, meta: `${p.brand} · ${typeName[p.type]}`, href: projectHref(id) }];
+    return [{ img: p.imgs[0], alt: t.title, title: t.title, meta: `${p.brand} · ${typeName[p.type]}`, href: projectHref(id), onOpen: openOnClick(id) }];
   });
-
-  const stats = [
-    { value: String(PROJECT_COUNT), label: h.stats.projects },
-    { value: String(BRAND_COUNT), label: h.stats.brands },
-    { value: h.stats.daysValue, label: h.stats.days },
-    { value: h.stats.revisionsValue, label: h.stats.revisions },
-  ];
 
   return (
     <>
@@ -47,7 +38,8 @@ export default function HomePage() {
         eyebrow={h.hero.eyebrow}
         label={h.hero.carouselLabel}
       >
-        <h1 className="hero-title">
+        {/* The slogan stays English in both languages. */}
+        <h1 className="hero-title" lang="en">
           <span className="outline">{h.hero.line1}</span>
           <span className="solid">{h.hero.line2}</span>
         </h1>
@@ -61,6 +53,7 @@ export default function HomePage() {
           </Link>
         </div>
       </HeroSlider>
+      {viewer}
 
       <Marquee items={h.marquee} />
 
@@ -108,28 +101,28 @@ export default function HomePage() {
 
       <section className="block soft">
         <div className="wrap">
-          <Reveal>
-            <span className="eyebrow">{h.stats.eyebrow}</span>
-            <dl className="stats">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dt>{s.label}</dt>
-                  <dd>{s.value}</dd>
-                </div>
-              ))}
-            </dl>
+          <Reveal className="sec-head">
+            <h2>{h.process.heading}</h2>
           </Reveal>
+          <Reveal>
+            <ProcessStepper compact />
+          </Reveal>
+          <p style={{ marginTop: 48 }}>
+            <Link className="btn line" href={href("quy-trinh")}>
+              {m.nav.process} <span className="arrow">→</span>
+            </Link>
+          </p>
         </div>
       </section>
 
       <section className="block">
         <div className="wrap">
           <Reveal className="sec-head">
-            <h2>{h.process.heading}</h2>
+            <h2>{h.outcomes.heading}</h2>
           </Reveal>
           <Reveal>
             <ol className="values">
-              {h.values.map((v) => (
+              {h.outcomes.items.map((v) => (
                 <li key={v.title}>
                   <h3>{v.title}</h3>
                   <p>{v.body}</p>
@@ -137,11 +130,6 @@ export default function HomePage() {
               ))}
             </ol>
           </Reveal>
-          <p style={{ marginTop: 48 }}>
-            <Link className="btn line" href={href("quy-trinh")}>
-              {m.nav.process} <span className="arrow">→</span>
-            </Link>
-          </p>
         </div>
       </section>
 

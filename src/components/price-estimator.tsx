@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useI18n } from "@/i18n/i18n-provider";
-import { PACKAGES, DEPOSIT_RATE, type PricedService, type Tier } from "@/data/pricing";
+import { PACKAGES, DEPOSIT_RATE, MIN_QTY, discount, type PricedService, type Tier } from "@/data/pricing";
 import { href } from "@/data/routes";
 import { Segmented, serviceOptions } from "./segmented";
 
@@ -14,22 +14,29 @@ const FIELDS: Record<PricedService, { qtyId: string; qtyDefault: string; tierId:
   cat: { qtyId: "c-sku", qtyDefault: "30", tierId: "c-pack", unit: "SKU" },
 };
 
-/** Live cost estimate: quantity × package price, photo count, and the 50% deposit. */
+/** Live cost estimate: quantity × package price, minus the discount (see data/pricing.ts), photo count, and the 50% deposit. */
 export function PriceEstimator() {
   const { m, vnd } = useI18n();
   const [mode, setMode] = useState<PricedService>("look");
   // Kept per service so switching back restores what the visitor typed.
   const [qty, setQty] = useState({ look: FIELDS.look.qtyDefault, cat: FIELDS.cat.qtyDefault });
   const [tier, setTier] = useState<Record<PricedService, Tier>>({ look: "standard", cat: "standard" });
+  const [longTerm, setLongTerm] = useState(false);
 
   const f = FIELDS[mode];
   const text = m.pricing.estimator[mode];
   const perUnit = mode === "look" ? m.common.perLook : m.common.perSku;
   const pkg = PACKAGES[mode][tier[mode]];
-  // Same rule as before: non-numbers count as 0, then at least 1.
+  // Non-numbers count as 0; the booking never goes below the minimum for the service.
+  const min = MIN_QTY[mode];
   const parsed = parseInt(qty[mode], 10);
-  const count = Math.max(1, Number.isNaN(parsed) ? 0 : parsed);
-  const total = count * pkg.price;
+  const count = Math.max(min, Number.isNaN(parsed) ? 0 : parsed);
+  const belowMin = qty[mode] !== "" && !Number.isNaN(parsed) && parsed < min;
+  const subtotal = count * pkg.price;
+  const { rate, kind } = discount(mode, count, longTerm);
+  const saved = subtotal * rate;
+  const total = subtotal - saved;
+  const ratePct = `${Math.round(rate * 100)}%`;
 
   return (
     <div className="est">
@@ -40,11 +47,16 @@ export function PriceEstimator() {
           <input
             id={f.qtyId}
             type="number"
-            min={1}
+            min={min}
             inputMode="numeric"
             value={qty[mode]}
             onChange={(e) => setQty((q) => ({ ...q, [mode]: e.target.value }))}
           />
+          {min > 1 && (
+            <small className={belowMin ? "min-hint warn" : "min-hint"}>
+              {m.pricing.estimator.minQty.replace("{n}", String(min)).replace("{unit}", f.unit)}
+            </small>
+          )}
         </div>
         <div className="field">
           <label htmlFor={f.tierId}>{text.tier}</label>
@@ -59,6 +71,10 @@ export function PriceEstimator() {
             })}
           </select>
         </div>
+        <label className="check" htmlFor="long-term">
+          <input id="long-term" type="checkbox" checked={longTerm} onChange={(e) => setLongTerm(e.target.checked)} />
+          <span>{m.pricing.estimator.longTerm}</span>
+        </label>
         <p className="note-box">{text.note}</p>
       </div>
 
@@ -68,8 +84,14 @@ export function PriceEstimator() {
         <dl>
           <div>
             <dt>{`${count} ${f.unit} × ${vnd(pkg.price)}`}</dt>
-            <dd>{vnd(total)}</dd>
+            <dd>{vnd(subtotal)}</dd>
           </div>
+          {kind && (
+            <div>
+              <dt>{`${m.pricing.estimator.discount[kind]} (${ratePct})`}</dt>
+              <dd>{`−${vnd(saved)}`}</dd>
+            </div>
+          )}
           <div>
             <dt>{m.pricing.estimator.photos}</dt>
             <dd>{`${count * pkg.photos} ${m.common.shots}`}</dd>

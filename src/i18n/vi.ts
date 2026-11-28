@@ -56,18 +56,6 @@ export const vi = {
     "lb-3-2": "Đầm đen trễ vai tựa tường bên cầu thang, ảnh lookbook",
     "lb-3-3": "Đầm đen trễ vai tựa lan can, ảnh lookbook",
     "lb-3-4": "Đầm đen trễ vai, dáng tựa lan can, ảnh lookbook",
-    "lb-4-1": "Đầm be trễ vai bên cầu thang, ảnh lookbook",
-    "lb-4-2": "Đầm be trễ vai, toàn thân, ảnh lookbook",
-    "lb-4-3": "Đầm be trễ vai, dáng ngồi, ảnh lookbook",
-    "look-lrc-12": "Váy be trên cầu thang gỗ, ảnh lookbook",
-    "look-em-15": "Váy đen dáng xòe, ảnh lookbook",
-    "look-lrc-17": "Váy hoa nhí trước tường kem, ảnh lookbook",
-    "look-em-13": "Váy kem dáng dài trong căn phòng sáng, ảnh lookbook",
-    "look-em-2": "Váy nâu nhạt nhún thân trên phông trắng, ảnh lookbook",
-    "look-em-10": "Đầm đen cổ yếm trước tường kem, ảnh lookbook",
-    "look-em-18": "Váy hồng cổ yếm trên phông be, ảnh lookbook",
-    "look-em-4": "Đầm đen ren trước phông nâu, ảnh lookbook",
-    "lb-1-5": "Đầm đen dài tựa tường kem, tay cầm túi cói, ảnh lookbook",
     "lb-2-4": "Váy hoa kem nhìn từ phía sau, bên cạnh hoa lan hồng, ảnh lookbook",
     "tr-4-1": "Giày thể thao đen phối xanh mint trên nền trắng, ảnh catalog",
     "tr-3-1": "Giày Adidas Stadt nâu trên hộp xanh, ảnh catalog",
@@ -77,8 +65,8 @@ export const vi = {
     "title": "MABE | Chụp ảnh lookbook và catalog",
     "hero": {
       "eyebrow": "MABE Production · TP.HCM",
-      "line1": "Ảnh chuẩn màu,",
-      "line2": "gu chuẩn riêng",
+      "line1": "True color,",
+      "line2": "true taste",
       "lead": "MABE đồng hành cùng các thương hiệu thời trang và sản phẩm qua các gói chụp & quay lookbook, catalog. MABE là sự kết hợp giữa tư duy thương mại và tính chân thực: khai thác góc máy, tôn trọn điểm đắt giá nhất của sản phẩm, giữ nguyên bản màu thật, chất thật và form dáng chuẩn xác trên từng bức ảnh lẫn video.",
       "carouselLabel": "Dự án nổi bật"
     },
@@ -108,36 +96,30 @@ export const vi = {
       },
       "quote": "Báo giá theo dự án"
     },
-    "stats": {
-      "eyebrow": "Con số",
-      "projects": "Dự án đã thực hiện",
-      "brands": "Thương hiệu đồng hành",
-      "days": "Ngày hoàn thiện hậu kì",
-      "revisions": "Lần chỉnh sửa miễn phí",
-      "daysValue": "3–5",
-      "revisionsValue": "2"
-    },
     "process": {
       "heading": "Quy trình làm việc"
     },
-    "values": [
-      {
-        "title": "Thẩm mỹ đi đôi với chuyển đổi",
-        "body": "Mỗi góc chụp và bối cảnh làm nổi bật điểm bán hàng độc nhất (USP), thúc đẩy khách chốt đơn thay vì chỉ đẹp đơn thuần."
-      },
-      {
-        "title": "Trung thực và chuẩn xác",
-        "body": "Tái hiện đúng màu sắc, chất liệu, phom dáng thực tế, giúp giảm tỷ lệ hoàn hàng và phản hồi sai lệch trên sàn thương mại điện tử, mạng xã hội."
-      },
-      {
-        "title": "Tối ưu chi phí bộ sưu tập",
-        "body": "Tư vấn giải pháp sản xuất linh hoạt theo từng giai đoạn của thương hiệu, để hiệu quả đầu tư cao nhất trên từng ngân sách."
-      },
-      {
-        "title": "Quy trình tinh gọn và chuyên nghiệp",
-        "body": "Đơn giản hóa từ tiếp nhận sản phẩm, tiền kỳ đến hậu kỳ bàn giao, giúp bạn tiết kiệm thời gian và yên tâm về tiến độ."
-      }
-    ],
+    "outcomes": {
+      "heading": "Kết quả mong muốn",
+      "items": [
+        {
+          "title": "Thẩm mỹ đi đôi với chuyển đổi",
+          "body": "Mỗi góc chụp và bối cảnh làm nổi bật điểm bán hàng độc nhất (USP), thúc đẩy khách chốt đơn thay vì chỉ đẹp đơn thuần."
+        },
+        {
+          "title": "Trung thực và chuẩn xác",
+          "body": "Tái hiện đúng màu sắc, chất liệu, phom dáng thực tế, giúp giảm tỷ lệ hoàn hàng và phản hồi sai lệch trên sàn thương mại điện tử, mạng xã hội."
+        },
+        {
+          "title": "Tối ưu chi phí bộ sưu tập",
+          "body": "Tư vấn giải pháp sản xuất linh hoạt theo từng giai đoạn của thương hiệu, để hiệu quả đầu tư cao nhất trên từng ngân sách."
+        },
+        {
+          "title": "Quy trình tinh gọn và chuyên nghiệp",
+          "body": "Đơn giản hóa từ tiếp nhận sản phẩm, tiền kỳ đến hậu kỳ bàn giao, giúp bạn tiết kiệm thời gian và yên tâm về tiến độ."
+        }
+      ]
+    },
     "partnersHeading": "Đối tác và thương hiệu đã đồng hành.",
     "contact": {
       "a": "Bắt đầu dự án cùng",
@@ -153,21 +135,10 @@ export const vi = {
     "featured": "Dự án tiêu biểu",
     "filterLabel": "Lọc dự án",
     "viewProject": "Xem dự án",
-    "viewPhoto": "Xem ảnh",
-    "client": "Khách hàng",
-    "industry": "Lĩnh vực",
-    "challenge": "Thử thách",
-    "request": "Yêu cầu riêng",
-    "copyright": "Hình ảnh được thực hiện bởi MABE và thuộc sở hữu bản quyền bởi khách hàng ở trên.",
     "all": "Tất cả",
-    "backToAll": "Tất cả dự án",
-    "prevProject": "Dự án trước",
-    "nextProject": "Dự án tiếp theo",
-    "approach": "Cách làm",
-    "result": "Kết quả",
     "photoOf": "Ảnh {n} / {total}",
-    "quoteHeading": "Muốn một bộ ảnh như thế này?",
-    "moreProjects": "Dự án khác"
+    "copyLink": "Sao chép liên kết dự án",
+    "linkCopied": "Đã sao chép liên kết"
   },
   "pricing": {
     "title": "Bảng giá | MABE",
@@ -180,30 +151,56 @@ export const vi = {
       "photos": "Tổng số ảnh",
       "cta": "Nhắn MABE để chốt giá",
       "deposit": "Cọc 50% giữ lịch:",
+      "longTerm": "Hợp đồng dài hạn từ 3 tháng",
+      "minQty": "Tối thiểu {n} {unit} mỗi booking.",
+      "discount": {
+        "volume": "Chiết khấu theo số lượng",
+        "longTerm": "Chiết khấu dài hạn"
+      },
       "look": {
         "qty": "Số look",
         "tier": "Gói lookbook",
-        "note": "Từ 15–20 look trở lên có chiết khấu bậc thang trong gói Thiết kế riêng. Người mẫu, MUA, stylist, video, chụp outdoor được báo giá riêng."
+        "note": "Chiết khấu theo số lượng (từ 15 look) hoặc dài hạn (từ 3 tháng) xem ở mục Chiết khấu bên dưới. Người mẫu, MUA, stylist, video, chụp outdoor được báo giá riêng."
       },
       "cat": {
         "qty": "Số sản phẩm (SKU)",
         "tier": "Gói chụp",
-        "note": "Từ 20 sản phẩm trở lên, MABE có chiết khấu riêng trong gói Thiết kế riêng. Gói này, hỏa tốc và kỹ thuật đặc thù được báo giá riêng."
+        "note": "Hợp đồng dài hạn từ 3 tháng được chiết khấu 15%. Gói Thiết kế riêng, hỏa tốc và kỹ thuật đặc thù được báo giá riêng."
       }
+    },
+    "discount": {
+      "heading": "Chiết khấu",
+      "sub": "Áp dụng trên giá niêm yết, chưa gồm VAT.",
+      "from": "Từ",
+      "months": "tháng",
+      "volume": {
+        "title": "Theo số lượng",
+        "sub": "Tính trên một buổi chụp lookbook."
+      },
+      "longTerm": {
+        "title": "Hợp đồng dài hạn",
+        "sub": "Long-term subscription, áp dụng cho mọi dịch vụ."
+      },
+      "formula": {
+        "title": "Cách tính",
+        "expression": "Thành tiền = Số lượng × Đơn giá gói × (1 − chiết khấu)",
+        "example": "Ví dụ"
+      },
+      "noStack": "Hai loại chiết khấu không cộng dồn, khi đủ điều kiện cả hai sẽ áp dụng mức cao hơn."
     },
     "tiers": {
       "standard": "Tiêu chuẩn",
       "advanced": "Nâng cao",
       "custom": "Thiết kế riêng",
       "customPrice": "Báo giá riêng",
-      "popular": "Bán chạy nhất",
+      "popular": "Tối ưu nhất",
       "chooseStandard": "Chọn gói Tiêu chuẩn",
       "chooseAdvanced": "Chọn gói Nâng cao",
       "getQuote": "Nhận báo giá"
     },
     "look": {
       "title": "Lookbook",
-      "sub": "Tính theo số look.",
+      "sub": "Tính theo số look, nhận tối thiểu 5 look mỗi booking.",
       "for": {
         "standard": "Bộ sưu tập cần ảnh gọn, đúng tinh thần, tối ưu chi phí.",
         "advanced": "Nhiều góc hơn cho website, mạng xã hội và sàn.",
@@ -311,8 +308,8 @@ export const vi = {
     }
   },
   "projects": {
-    "vay-cham-bi-nau-va-vay-den-dai": {
-      "title": "Váy chấm bi nâu và váy đen dài",
+    "vay-cham-bi-nau": {
+      "title": "Váy chấm bi nâu",
       "industry": "Thời trang",
       "challenge": "Cần bộ ảnh lên phom váy rõ ràng, có không khí nhẹ nhàng của mùa hè."
     },
@@ -326,10 +323,65 @@ export const vi = {
       "industry": "Thời trang",
       "challenge": "Váy đen dễ mất chi tiết ở vùng tối, cần giữ rõ phom và chất liệu."
     },
-    "dam-be-tre-vai-ben-cau-thang": {
-      "title": "Đầm be trễ vai bên cầu thang",
+    "dam-den-ngan-co-yem-dinh-da": {
+      "title": "Đầm đen ngắn cổ yếm đính đá",
       "industry": "Thời trang",
-      "challenge": "Tông be dễ bị nhạt màu, cần giữ đúng màu vải và dáng váy."
+      "challenge": "Đường đính đá nhỏ trên nền vải đen, cần giữ rõ độ lấp lánh mà không bị cháy sáng."
+    },
+    "dam-ren-den-dai-truoc-rem-nhung": {
+      "title": "Đầm ren đen dài trước rèm nhung xanh",
+      "industry": "Thời trang",
+      "challenge": "Ren đen xuyên thấu, cần thấy rõ hoa văn và độ xòe của chân váy."
+    },
+    "dam-den-lech-vai-tay-voan": {
+      "title": "Đầm đen lệch vai tay voan",
+      "industry": "Thời trang",
+      "challenge": "Tay voan mỏng trước tường vàng, cần giữ độ trong của vải và đường nhún thân váy."
+    },
+    "vay-xanh-nhat-trong-san-vuon": {
+      "title": "Váy xanh nhạt trong sân vườn",
+      "industry": "Thời trang",
+      "challenge": "Chụp ngoài trời giữa cây xanh, cần giữ màu váy không bị ám xanh lá."
+    },
+    "croptop-den-va-quan-ong-loe": {
+      "title": "Áo croptop đen và quần ống loe",
+      "industry": "Thời trang",
+      "challenge": "Set đồ đen trong phòng nhiều nắng, cần rõ phom quần và chi tiết thắt lưng."
+    },
+    "dam-do-do-nhun-than": {
+      "title": "Đầm đỏ đô nhún thân",
+      "industry": "Thời trang",
+      "challenge": "Đường nhún dọc thân váy cần hiện rõ khối, màu đỏ đô không bị bệt."
+    },
+    "dam-xanh-ngoc-nhun-than": {
+      "title": "Đầm xanh ngọc nhún thân",
+      "industry": "Thời trang",
+      "challenge": "Váy xanh ngọc đứng cạnh cửa gỗ cùng tông, cần giữ đúng sắc độ và chi tiết cài ngực."
+    },
+    "vay-lua-xanh-nhat-dang-dai": {
+      "title": "Váy lụa xanh nhạt dáng dài",
+      "industry": "Thời trang",
+      "challenge": "Chất lụa bóng dễ lóa, cần giữ hoa văn chìm và độ rủ của vải."
+    },
+    "dam-tim-co-yem": {
+      "title": "Đầm tím cổ yếm",
+      "industry": "Thời trang",
+      "challenge": "Lụa tím dễ lệch tông giữa nắng và bóng râm trên cầu thang đá."
+    },
+    "ao-den-sat-nach-va-chan-vay-dai": {
+      "title": "Áo đen sát nách và chân váy dài",
+      "industry": "Thời trang",
+      "challenge": "Trang phục đen trước phông đỏ cam đậm, cần tách rõ người mẫu khỏi nền."
+    },
+    "dam-do-lech-vai-khoet-eo": {
+      "title": "Đầm đỏ lệch vai khoét eo",
+      "industry": "Thời trang",
+      "challenge": "Cần thể hiện rõ đường khoét eo và khoen kim loại trên phom váy ôm."
+    },
+    "set-den-lech-vai-khoet-eo": {
+      "title": "Set đen lệch vai khoét eo",
+      "industry": "Thời trang",
+      "challenge": "Đồ đen trên nền xám và kim loại, cần giữ chất vải và chi tiết khoen."
     },
     "whoau": {
       "title": "WHOAU",
@@ -470,6 +522,10 @@ export const vi = {
       "request": "Sản phẩm có condition like new nên hạn chế can thiệp retouch, giữ độ trung thực về màu sắc và condition gần thực tế nhất có thể."
     }
   },
+  "flowBadges": {
+    "days": "3–5 ngày giao hình",
+    "revisions": "2 lần chỉnh sửa"
+  },
   "flow": {
     "cat": {
       "note": "Quy trình tinh gọn 5 bước",
@@ -515,7 +571,7 @@ export const vi = {
             "Gửi file trong 3–5 ngày làm việc, hoặc 24h với gói hỏa tốc."
           ],
           "chips": [
-            "3–5 ngày làm việc",
+            "3–5 ngày giao hình",
             "Hỏa tốc 24h"
           ]
         },
@@ -523,11 +579,11 @@ export const vi = {
           "label": "Bàn giao & hoàn trả sản phẩm",
           "title": "Bàn giao & hoàn trả sản phẩm",
           "bullets": [
-            "Bạn nghiệm thu bộ ảnh, được chỉnh sửa miễn phí tối đa 2 lần, và thanh toán 50% còn lại.",
+            "Bạn nghiệm thu bộ ảnh, được chỉnh sửa tối đa 2 lần, và thanh toán 50% còn lại.",
             "Nhận link file đặt tên, phân thư mục theo mã SKU. Sản phẩm được đóng gói hoàn trả nguyên vẹn."
           ],
           "chips": [
-            "2 lần sửa miễn phí",
+            "2 lần chỉnh sửa",
             "Thanh toán 50% còn lại"
           ]
         }
@@ -580,18 +636,18 @@ export const vi = {
           ],
           "chips": [
             "Ảnh lọc trong 24h",
-            "Hậu kỳ 3–5 ngày làm việc"
+            "3–5 ngày giao hình"
           ]
         },
         {
           "label": "Nghiệm thu & bàn giao",
           "title": "Nghiệm thu & bàn giao",
           "bullets": [
-            "Kiểm tra bản hoàn thiện, được chỉnh sửa miễn phí tối đa 2 lần.",
+            "Kiểm tra bản hoàn thiện, được chỉnh sửa tối đa 2 lần.",
             "Thanh toán 50% còn lại và nhận link tải trọn bộ file chất lượng cao, xuất sẵn các kích thước theo yêu cầu."
           ],
           "chips": [
-            "2 lần sửa miễn phí",
+            "2 lần chỉnh sửa",
             "Thanh toán 50% còn lại"
           ]
         }
@@ -643,18 +699,18 @@ export const vi = {
             "Bàn giao bản hoàn thiện trong 3–5 ngày làm việc."
           ],
           "chips": [
-            "Hậu kỳ 3–5 ngày làm việc"
+            "3–5 ngày giao hình"
           ]
         },
         {
           "label": "Nghiệm thu & bàn giao",
           "title": "Nghiệm thu & bàn giao",
           "bullets": [
-            "Kiểm tra bản hoàn thiện, được chỉnh sửa miễn phí tối đa 2 lần.",
+            "Kiểm tra bản hoàn thiện, được chỉnh sửa tối đa 2 lần.",
             "Thanh toán 50% còn lại và nhận link tải trọn bộ file chất lượng cao."
           ],
           "chips": [
-            "2 lần sửa miễn phí",
+            "2 lần chỉnh sửa",
             "Thanh toán 50% còn lại"
           ]
         }
