@@ -11,7 +11,7 @@ export default function ProcessPage() {
   const p = m.process;
   return (
     <>
-      <PageHead eyebrow={`03 / ${m.nav.process}`} title={p.title} heading={p.heading} lead={p.lead} />
+      <PageHead eyebrow={`03 / ${m.nav.process}`} title={p.title} heading={p.heading} lead={p.lead} className="wide-lead" />
 
       <section className="block">
         <div className="wrap">

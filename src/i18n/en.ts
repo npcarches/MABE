@@ -144,7 +144,7 @@ export const en: Messages = {
   "pricing": {
     "title": "Pricing | MABE",
     "heading": "Public pricing",
-    "lead": "Prices exclude VAT. A 50% deposit holds your slot, and the remaining 50% is paid when you approve the work. Every package includes 2 free revisions.",
+    "lead": "Prices exclude VAT. A 50% deposit holds your slot, and the remaining 50% is paid when you approve the work. Every package includes 2 revisions.",
     "estimator": {
       "heading": "Quick cost estimate",
       "sub": "Estimated using the Standard and Advanced packages. The final price is stated before the deposit.",
@@ -153,7 +153,7 @@ export const en: Messages = {
       "cta": "Message MABE to confirm the price",
       "deposit": "50% deposit to hold your slot:",
       "longTerm": "Long-term contract, 3 months or more",
-      "minQty": "Minimum {n} {unit}s per booking.",
+      "minQty": "Minimum {n} {unit}s per shoot.",
       "discount": {
         "volume": "Volume discount",
         "longTerm": "Long-term discount"
@@ -166,7 +166,7 @@ export const en: Messages = {
       "cat": {
         "qty": "Number of products (SKU)",
         "tier": "Shooting package",
-        "note": "Long-term contracts of 3 months or more get a 15% discount. The Custom package, rush delivery and special techniques are quoted separately."
+        "note": "Volume discounts (from 15 SKUs) and long-term discounts (from 3 months) are explained in the Discounts section below. The Custom package, rush delivery and special techniques are quoted separately."
       }
     },
     "discount": {
@@ -176,7 +176,7 @@ export const en: Messages = {
       "months": "months",
       "volume": {
         "title": "By volume",
-        "sub": "Counted per lookbook shoot."
+        "sub": "Counted per shoot."
       },
       "longTerm": {
         "title": "Long-term contract",
@@ -187,13 +187,14 @@ export const en: Messages = {
         "expression": "Total = Quantity × Package price × (1 − discount)",
         "example": "Example"
       },
-      "noStack": "The two discounts do not stack: when you qualify for both, the higher one applies."
+      "noStack": "The two discounts do not stack: when you qualify for both,\nthe higher one applies."
     },
     "tiers": {
       "standard": "Standard",
       "advanced": "Advanced",
       "custom": "Custom",
       "customPrice": "Custom quote",
+      "bonusLook": "6 shots, pay for 5",
       "popular": "Best value",
       "chooseStandard": "Choose Standard",
       "chooseAdvanced": "Choose Advanced",
@@ -201,7 +202,7 @@ export const en: Messages = {
     },
     "look": {
       "title": "Lookbook",
-      "sub": "Priced by number of looks, minimum 5 looks per booking.",
+      "sub": "Priced by number of looks, minimum 5 looks per shoot.",
       "for": {
         "standard": "For collections that need clean, on-brand photos at an optimized cost.",
         "advanced": "More angles for websites, social media and marketplaces.",
@@ -212,13 +213,17 @@ export const en: Messages = {
           "4 shots per look",
           "1 full-body shot",
           "2 portraits, front and back",
-          "1 fabric close-up"
+          "1 fabric close-up",
+          "Basic retouching:\nSmooth model skin retouching\nBalanced light and|true-to-life product color",
+          "Delivered in 1 social-media ratio (4:5)"
         ],
         "advanced": [
           "6 shots per look",
           "2 full-body shots, front and back",
           "2 portraits, front and back",
-          "2 fabric close-ups"
+          "2 fabric close-ups",
+          "Advanced retouching:\nSmooth skin retouching and body shaping\nMakeup refinement\nBalanced light and|true-to-life product color\nProduct retouching: remove stray details (loose threads, stains, fabric wrinkles)",
+          "Delivered in 2 ratios (4:5 and a ratio of your choice)"
         ],
         "custom": [
           "Tiered discounts from 15–20 looks",
@@ -228,15 +233,17 @@ export const en: Messages = {
       },
       "inclTitle": "Every lookbook package includes:",
       "incl": [
-        "Package advice and price confirmed before the deposit",
-        "Fit check, color and lighting test shots",
-        "True-to-life color grading",
-        "High-quality download link, pre-exported in multiple sizes"
+        "Consulting and direction: Help building the shoot moodboard, suggesting locations and makeup (MUA)",
+        "Equipment: Includes camera and a laptop for live tethered viewing on set",
+        "Your choice of shots: All original photos sent so you can pick the photos you like best",
+        "Consistent color grading: Uniform light and color across the whole collection",
+        "Revision support: 2 detailed revision rounds on the selected photos",
+        "Delivery: High-quality download link, folders organized by look"
       ]
     },
     "cat": {
       "title": "Product catalog",
-      "sub": "Priced by number of products (SKU).",
+      "sub": "Priced by number of products (SKU), minimum 5 SKUs per shoot.",
       "for": {
         "standard": "Enough information for e-commerce platforms, fast listing.",
         "advanced": "Adds top and detail angles so customers can inspect closely and ask fewer questions.",
@@ -245,26 +252,31 @@ export const en: Messages = {
       "bullets": {
         "standard": [
           "4 shots per SKU",
-          "4 angles: front, back, left, right"
+          "4 angles: front, back, left, right",
+          "Basic retouching:\nBalanced light and|true-to-life product color\nRemove dust, small scratches, uniform cropping",
+          "Delivered in 1 ratio of your choice (1:1, 4:5, ...)"
         ],
         "advanced": [
           "6 shots per SKU",
-          "6 angles: front, back, left, right, top, detail"
+          "6 angles: front, back, left, right, top, detail",
+          "Advanced retouching:\nBalanced light and|true-to-life product color\nProduct retouching: remove stray details (loose threads, stains, fabric wrinkles)\nBackground removal",
+          "Delivered in 1 ratio of your choice (1:1, 4:5, ...)"
         ],
         "custom": [
-          "Special discount from 20 products",
+          "Tiered discounts from 15–20 products",
           "Adjust the number of angles beyond 4–6 shots",
           "Special shooting and post-production techniques"
         ]
       },
       "inclTitle": "Every catalog package includes:",
       "incl": [
-        "Unboxing video and product count",
-        "Garment steaming, dust and fingerprint cleaning",
-        "White balance matched to the real product color",
-        "Dust and minor scratch removal, uniform cropping",
-        "Files named and foldered by SKU code",
-        "Products repacked and returned intact"
+        "Item count: Unboxing video and product count",
+        "Product prep: Garments steamed flat, dust and fingerprints wiped",
+        "True color: White balance set to the product's real color",
+        "File naming: Files named and foldered by SKU code",
+        "Revision support: 2 detailed revision rounds on the selected photos",
+        "Delivery: High-quality download link, folders organized by SKU",
+        "Return: Products repacked and returned intact"
       ]
     }
   },
@@ -597,8 +609,9 @@ export const en: Messages = {
           "label": "Intake, discussion and creative advice",
           "title": "Intake, discussion and creative advice",
           "bullets": [
-            "Discuss the number of looks, collection mood, planned budget and main sales channel (social media, website or e-commerce).",
-            "Recommend a suitable package and confirm a detailed quote."
+            "We listen to the collection's mood, number of looks, planned budget and main sales channel (social media, website or e-commerce).",
+            "We recommend and guide you to a suitable service package.",
+            "A detailed, transparent quote."
           ],
           "chips": [
             "Choose Standard, Advanced or Custom"
@@ -608,9 +621,9 @@ export const en: Messages = {
           "label": "Concept and scheduling",
           "title": "Concept and scheduling",
           "bullets": [
-            "Pay the deposit to hold the production slot.",
-            "MABE builds a moodboard (angles, lighting, poses, color tone) and suggests suitable models, MUA, locations and studios.",
-            "You send the outfit list in advance so the crew can plan the shooting order and save time."
+            "A 50% deposit lets MABE schedule and prepare the production.",
+            "MABE helps you build a moodboard (angles, lighting, poses, color tone).",
+            "Ready to help connect models, MUA and a studio space whenever you need."
           ],
           "chips": [
             "50% deposit",
@@ -621,8 +634,8 @@ export const en: Messages = {
           "label": "Production shoot",
           "title": "Production shoot",
           "bullets": [
-            "Check the fit, set up lighting, and shoot color and lighting tests before each look.",
-            "You view photos live on a monitor on set, or approve quickly through photos sent online."
+            "Adjust the garment fit, set up lighting and run accurate color tests before each look.",
+            "You can follow the photos live on a monitor on set."
           ],
           "chips": [
             "Review photos live on set"
@@ -632,8 +645,9 @@ export const en: Messages = {
           "label": "Selection, retouching and color grading",
           "title": "Selection, retouching and color grading",
           "bullets": [
-            "Within 24h after the shoot, you receive all selected photos (previews) to pick your favorites.",
-            "True-to-life color grading, skin retouching and garment shaping according to the package quantity."
+            "Within 24 hours after the shoot, MABE sends the full set of curated photos (previews) so you can easily pick your favorites.",
+            "Color is adjusted to match the real product, and images are refined so the product looks its best.",
+            "Photos delivered in 3–5 days (counted from when you finish selecting). Large orders are delivered in batches of up to 10 looks."
           ],
           "chips": [
             "Selects within 24h",

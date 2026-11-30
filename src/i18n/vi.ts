@@ -143,7 +143,7 @@ export const vi = {
   "pricing": {
     "title": "Bảng giá | MABE",
     "heading": "Bảng giá công khai",
-    "lead": "Giá chưa gồm VAT. Cọc 50% để giữ lịch, thanh toán 50% còn lại khi bạn nghiệm thu. Mọi gói đều có 2 lần chỉnh sửa miễn phí.",
+    "lead": "Giá chưa gồm VAT. Cọc 50% để giữ lịch, thanh toán 50% còn lại khi bạn nghiệm thu. Mọi gói đều có 2 lần chỉnh sửa.",
     "estimator": {
       "heading": "Tính nhanh chi phí",
       "sub": "Ước tính theo gói Tiêu chuẩn và Nâng cao, giá cuối cùng ghi rõ trước khi cọc.",
@@ -152,7 +152,7 @@ export const vi = {
       "cta": "Nhắn MABE để chốt giá",
       "deposit": "Cọc 50% giữ lịch:",
       "longTerm": "Hợp đồng dài hạn từ 3 tháng",
-      "minQty": "Tối thiểu {n} {unit} mỗi booking.",
+      "minQty": "Tối thiểu {n} {unit} mỗi buổi chụp.",
       "discount": {
         "volume": "Chiết khấu theo số lượng",
         "longTerm": "Chiết khấu dài hạn"
@@ -165,7 +165,7 @@ export const vi = {
       "cat": {
         "qty": "Số sản phẩm (SKU)",
         "tier": "Gói chụp",
-        "note": "Hợp đồng dài hạn từ 3 tháng được chiết khấu 15%. Gói Thiết kế riêng, hỏa tốc và kỹ thuật đặc thù được báo giá riêng."
+        "note": "Chiết khấu theo số lượng (từ 15 SKU) hoặc dài hạn (từ 3 tháng) xem ở mục Chiết khấu bên dưới. Gói Thiết kế riêng, hỏa tốc và kỹ thuật đặc thù được báo giá riêng."
       }
     },
     "discount": {
@@ -175,7 +175,7 @@ export const vi = {
       "months": "tháng",
       "volume": {
         "title": "Theo số lượng",
-        "sub": "Tính trên một buổi chụp lookbook."
+        "sub": "Tính trên một buổi chụp."
       },
       "longTerm": {
         "title": "Hợp đồng dài hạn",
@@ -186,13 +186,14 @@ export const vi = {
         "expression": "Thành tiền = Số lượng × Đơn giá gói × (1 − chiết khấu)",
         "example": "Ví dụ"
       },
-      "noStack": "Hai loại chiết khấu không cộng dồn, khi đủ điều kiện cả hai sẽ áp dụng mức cao hơn."
+      "noStack": "Hai loại chiết khấu không cộng dồn, khi đủ điều kiện,\ncả hai sẽ áp dụng mức cao hơn."
     },
     "tiers": {
       "standard": "Tiêu chuẩn",
       "advanced": "Nâng cao",
       "custom": "Thiết kế riêng",
       "customPrice": "Báo giá riêng",
+      "bonusLook": "6 tấm tính tiền 5",
       "popular": "Tối ưu nhất",
       "chooseStandard": "Chọn gói Tiêu chuẩn",
       "chooseAdvanced": "Chọn gói Nâng cao",
@@ -200,7 +201,7 @@ export const vi = {
     },
     "look": {
       "title": "Lookbook",
-      "sub": "Tính theo số look, nhận tối thiểu 5 look mỗi booking.",
+      "sub": "Tính theo số look, nhận tối thiểu 5 look mỗi buổi chụp.",
       "for": {
         "standard": "Bộ sưu tập cần ảnh gọn, đúng tinh thần, tối ưu chi phí.",
         "advanced": "Nhiều góc hơn cho website, mạng xã hội và sàn.",
@@ -211,13 +212,17 @@ export const vi = {
           "4 tấm mỗi look",
           "1 tấm full người",
           "2 tấm chân dung trước, sau",
-          "1 tấm cận chất liệu"
+          "1 tấm cận chất liệu",
+          "Hậu kỳ cơ bản:\nRetouch da người mẫu mịn màng\nCân chỉnh ánh sáng và màu sắc sản phẩm|chuẩn thực tế",
+          "Bàn giao 1 tỉ lệ chuẩn mạng xã hội (4:5)"
         ],
         "advanced": [
           "6 tấm mỗi look",
           "2 tấm full người trước, sau",
           "2 tấm chân dung trước, sau",
-          "2 tấm cận chất liệu"
+          "2 tấm cận chất liệu",
+          "Hậu kỳ nâng cao:\nRetouch da mịn màng và chỉnh dáng\nCân chỉnh lại makeup\nCân chỉnh ánh sáng và màu sắc sản phẩm|chuẩn thực tế\nRetouch sản phẩm: xóa chi tiết thừa (chỉ thừa, vết loang, nhăn vải)",
+          "Bàn giao 2 tỉ lệ (4:5 và tỉ lệ tùy chọn)"
         ],
         "custom": [
           "Chiết khấu bậc thang từ 15–20 look",
@@ -227,15 +232,17 @@ export const vi = {
       },
       "inclTitle": "Mọi gói lookbook đều có:",
       "incl": [
-        "Tư vấn gói và chốt giá trước khi cọc",
-        "Kiểm tra phom dáng, chụp thử màu và ánh sáng",
-        "Cân màu chuẩn thực tế",
-        "Link tải file chất lượng cao, xuất sẵn các kích thước"
+        "Tư vấn và định hướng: Hỗ trợ lên moodboard cho buổi chụp, gợi ý địa điểm và makeup (MUA)",
+        "Thiết bị: Bao gồm máy ảnh và laptop để xem tether trực tiếp tại buổi chụp",
+        "Chọn ảnh chủ động: Gửi toàn bộ ảnh gốc để khách hàng tự lựa chọn hình ảnh ưng ý nhất",
+        "Chỉnh màu đồng bộ: Đồng nhất ánh sáng và màu sắc xuyên suốt cả bộ sưu tập",
+        "Hỗ trợ chỉnh sửa: 2 lượt chỉnh sửa chi tiết trên ảnh đã chọn",
+        "Bàn giao: Link tải file chất lượng cao, phân thư mục theo từng look"
       ]
     },
     "cat": {
       "title": "Catalog sản phẩm",
-      "sub": "Tính theo số sản phẩm (SKU).",
+      "sub": "Tính theo số sản phẩm (SKU), nhận tối thiểu 5 SKU mỗi buổi chụp.",
       "for": {
         "standard": "Đủ thông tin cho sàn thương mại điện tử, đăng bán nhanh.",
         "advanced": "Thêm góc trên và góc chi tiết để khách xem kỹ, hỏi ít hơn.",
@@ -244,26 +251,31 @@ export const vi = {
       "bullets": {
         "standard": [
           "4 tấm mỗi SKU",
-          "4 góc: trước, sau, trái, phải"
+          "4 góc: trước, sau, trái, phải",
+          "Hậu kỳ cơ bản:\nCân chỉnh ánh sáng và màu sắc sản phẩm|chuẩn thực tế\nXóa bụi, vết xước nhỏ, crop đồng đều",
+          "Bàn giao 1 tỉ lệ theo yêu cầu (1:1, 4:5, ...)"
         ],
         "advanced": [
           "6 tấm mỗi SKU",
-          "6 góc: trước, sau, trái, phải, trên, chi tiết"
+          "6 góc: trước, sau, trái, phải, trên, chi tiết",
+          "Hậu kỳ nâng cao:\nCân chỉnh ánh sáng và màu sắc sản phẩm|chuẩn thực tế\nRetouch sản phẩm: xóa chi tiết thừa (chỉ thừa, vết loang, nhăn vải)\nTách nền",
+          "Bàn giao 1 tỉ lệ theo yêu cầu (1:1, 4:5, ...)"
         ],
         "custom": [
-          "Chiết khấu riêng từ 20 sản phẩm",
+          "Chiết khấu bậc thang từ 15–20 sản phẩm",
           "Tăng giảm số góc ngoài khung 4–6 tấm",
           "Kỹ thuật chụp và hậu kỳ đặc thù"
         ]
       },
       "inclTitle": "Mọi gói catalog đều có:",
       "incl": [
-        "Video mở kiện và kiểm đếm sản phẩm",
-        "Ủi phẳng trang phục, lau bụi và vân tay",
-        "Cân bằng trắng theo màu thật của sản phẩm",
-        "Xóa bụi, vết xước nhỏ, crop đồng đều",
-        "File đặt tên và phân thư mục theo mã SKU",
-        "Đóng gói hoàn trả sản phẩm nguyên vẹn"
+        "Kiểm đếm: Quay video mở kiện và kiểm đếm sản phẩm",
+        "Chuẩn bị sản phẩm: Ủi phẳng trang phục, lau bụi và vân tay",
+        "Màu chuẩn: Cân bằng trắng theo màu thật của sản phẩm",
+        "Đặt tên file: Đặt tên và phân thư mục theo mã SKU",
+        "Hỗ trợ chỉnh sửa: 2 lượt chỉnh sửa chi tiết trên ảnh đã chọn",
+        "Bàn giao: Link tải file chất lượng cao, phân thư mục theo từng SKU",
+        "Hoàn trả: Đóng gói hoàn trả sản phẩm nguyên vẹn"
       ]
     }
   },
@@ -596,8 +608,9 @@ export const vi = {
           "label": "Tiếp nhận, trao đổi, tư vấn định hướng",
           "title": "Tiếp nhận, trao đổi, tư vấn định hướng",
           "bullets": [
-            "Trao đổi số look, tinh thần bộ sưu tập, ngân sách dự kiến và kênh bán chính (mạng xã hội, website hay sàn thương mại điện tử).",
-            "Tư vấn gói phù hợp và chốt báo giá chi tiết."
+            "Lắng nghe tinh thần bộ sưu tập, số lượng look, ngân sách dự kiến và kênh bán chủ lực (mạng xã hội, website hay sàn thương mại điện tử).",
+            "Đề xuất, định hướng gói dịch vụ phù hợp.",
+            "Báo giá chi tiết, minh bạch."
           ],
           "chips": [
             "Chọn gói Tiêu chuẩn, Nâng cao, Thiết kế riêng"
@@ -607,9 +620,9 @@ export const vi = {
           "label": "Lên ý tưởng, chốt thời gian thực hiện",
           "title": "Lên ý tưởng, chốt thời gian thực hiện",
           "bullets": [
-            "Đặt cọc để giữ lịch sản xuất.",
-            "MABE lên moodboard (góc chụp, ánh sáng, dáng pose, tone màu), đề xuất người mẫu, MUA và bối cảnh, studio phù hợp.",
-            "Bạn gửi trước danh sách trang phục để ekip sắp xếp thứ tự chụp, tiết kiệm thời gian."
+            "Đặt cọc 50% để MABE lên lịch và chuẩn bị quá trình sản xuất.",
+            "MABE hỗ trợ bạn lên moodboard (góc chụp, ánh sáng, dáng pose, tone màu).",
+            "Sẵn sàng hỗ trợ kết nối người mẫu, MUA và không gian studio khi bạn có nhu cầu."
           ],
           "chips": [
             "Cọc 50%",
@@ -620,8 +633,8 @@ export const vi = {
           "label": "Bấm máy sản xuất",
           "title": "Bấm máy sản xuất",
           "bullets": [
-            "Kiểm tra phom dáng, dựng ánh sáng, chụp thử màu và ánh sáng trước từng look.",
-            "Bạn xem ảnh trực tiếp trên màn hình tại set, hoặc duyệt nhanh qua ảnh gửi online."
+            "Cân chỉnh form dáng trang phục, thiết lập ánh sáng và test màu chuẩn xác trước mỗi look.",
+            "Bạn có thể theo dõi hình ảnh trực tiếp qua màn hình tại set."
           ],
           "chips": [
             "Xem ảnh trực tiếp tại set"
@@ -631,8 +644,9 @@ export const vi = {
           "label": "Lọc ảnh, hậu kỳ & cân chỉnh màu",
           "title": "Lọc ảnh, hậu kỳ & cân chỉnh màu",
           "bullets": [
-            "Trong 24h sau buổi chụp, bạn nhận toàn bộ ảnh đã lọc (file xem trước) để chọn tấm ưng ý.",
-            "Cân màu chuẩn thực tế, retouch da, nắn phom trang phục theo số lượng trong gói."
+            "Trong vòng 24h sau buổi chụp, MABE gửi trọn bộ ảnh đã chọn lọc (bản xem trước) để bạn dễ dàng lựa ra những hình ảnh ưng ý nhất.",
+            "Cân chỉnh màu sắc bám sát thực tế sản phẩm, tinh chỉnh hình ảnh để đảm bảo sản phẩm được tôn lên tốt nhất.",
+            "3–5 ngày giao hình (tính từ lúc bạn chọn xong hình). Với đơn hàng lớn, MABE chia nhỏ các đợt giao, mỗi đợt tối đa 10 look."
           ],
           "chips": [
             "Ảnh lọc trong 24h",

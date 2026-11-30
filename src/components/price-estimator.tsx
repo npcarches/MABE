@@ -3,24 +3,54 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useI18n } from "@/i18n/i18n-provider";
-import { PACKAGES, DEPOSIT_RATE, MIN_QTY, discount, type PricedService, type Tier } from "@/data/pricing";
+import {
+  PACKAGES,
+  DEPOSIT_RATE,
+  MIN_QTY,
+  discount,
+  type PricedService,
+  type Tier,
+} from "@/data/pricing";
 import { href } from "@/data/routes";
 import { Segmented, serviceOptions } from "./segmented";
 
 const TIERS: Tier[] = ["standard", "advanced"];
 
-const FIELDS: Record<PricedService, { qtyId: string; qtyDefault: string; tierId: string; unit: string }> = {
-  look: { qtyId: "l-look", qtyDefault: "10", tierId: "l-tier", unit: "look" },
-  cat: { qtyId: "c-sku", qtyDefault: "30", tierId: "c-pack", unit: "SKU" },
+const FIELDS: Record<
+  PricedService,
+  { qtyId: string; qtyDefault: string; tierId: string; unit: string }
+> = {
+  look: { qtyId: "l-look", qtyDefault: "5", tierId: "l-tier", unit: "look" },
+  cat: { qtyId: "c-sku", qtyDefault: "5", tierId: "c-pack", unit: "SKU" },
 };
 
 /** Live cost estimate: quantity × package price, minus the discount (see data/pricing.ts), photo count, and the 50% deposit. */
-export function PriceEstimator() {
+interface PriceEstimatorProps {
+  /** Controlled service; lets the page mirror the selection (e.g. the discount unit). */
+  mode?: PricedService;
+  onModeChange?: (mode: PricedService) => void;
+}
+
+export function PriceEstimator({
+  mode: controlled,
+  onModeChange,
+}: PriceEstimatorProps = {}) {
   const { m, vnd } = useI18n();
-  const [mode, setMode] = useState<PricedService>("look");
+  const [innerMode, setInnerMode] = useState<PricedService>("look");
+  const mode = controlled ?? innerMode;
+  const setMode = (next: PricedService) => {
+    setInnerMode(next);
+    onModeChange?.(next);
+  };
   // Kept per service so switching back restores what the visitor typed.
-  const [qty, setQty] = useState({ look: FIELDS.look.qtyDefault, cat: FIELDS.cat.qtyDefault });
-  const [tier, setTier] = useState<Record<PricedService, Tier>>({ look: "standard", cat: "standard" });
+  const [qty, setQty] = useState({
+    look: FIELDS.look.qtyDefault,
+    cat: FIELDS.cat.qtyDefault,
+  });
+  const [tier, setTier] = useState<Record<PricedService, Tier>>({
+    look: "standard",
+    cat: "standard",
+  });
   const [longTerm, setLongTerm] = useState(false);
 
   const f = FIELDS[mode];
@@ -41,7 +71,12 @@ export function PriceEstimator() {
   return (
     <div className="est">
       <div>
-        <Segmented label={m.common.chooseService} options={serviceOptions(m)} value={mode} onChange={setMode} />
+        <Segmented
+          label={m.common.chooseService}
+          options={serviceOptions(m)}
+          value={mode}
+          onChange={setMode}
+        />
         <div className="field">
           <label htmlFor={f.qtyId}>{text.qty}</label>
           <input
@@ -54,13 +89,21 @@ export function PriceEstimator() {
           />
           {min > 1 && (
             <small className={belowMin ? "min-hint warn" : "min-hint"}>
-              {m.pricing.estimator.minQty.replace("{n}", String(min)).replace("{unit}", f.unit)}
+              {m.pricing.estimator.minQty
+                .replace("{n}", String(min))
+                .replace("{unit}", f.unit)}
             </small>
           )}
         </div>
         <div className="field">
           <label htmlFor={f.tierId}>{text.tier}</label>
-          <select id={f.tierId} value={tier[mode]} onChange={(e) => setTier((v) => ({ ...v, [mode]: e.target.value as Tier }))}>
+          <select
+            id={f.tierId}
+            value={tier[mode]}
+            onChange={(e) =>
+              setTier((v) => ({ ...v, [mode]: e.target.value as Tier }))
+            }
+          >
             {TIERS.map((tr) => {
               const p = PACKAGES[mode][tr];
               return (
@@ -72,7 +115,12 @@ export function PriceEstimator() {
           </select>
         </div>
         <label className="check" htmlFor="long-term">
-          <input id="long-term" type="checkbox" checked={longTerm} onChange={(e) => setLongTerm(e.target.checked)} />
+          <input
+            id="long-term"
+            type="checkbox"
+            checked={longTerm}
+            onChange={(e) => setLongTerm(e.target.checked)}
+          />
           <span>{m.pricing.estimator.longTerm}</span>
         </label>
         <p className="note-box">{text.note}</p>

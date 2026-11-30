@@ -78,7 +78,7 @@ export default function HomePage() {
                       </span>
                       <span className="svc-price">
                         {pkg === null ? (
-                          h.services.quote
+                          <b>{h.services.quote}</b>
                         ) : (
                           <>
                             {m.common.from}
