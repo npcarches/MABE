@@ -1,0 +1,20 @@
+// Cloudflare Workers config: serves the static export in out/ (built by `npm run build`).
+// Only /api/* runs the Worker (worker/index.ts, the contact form email); everything else is a free static asset.
+// Secret to set once: `npx wrangler secret put RESEND_API_KEY` (see README).
+{
+  "name": "mabe",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "CONTACT_TO": "mabe.product@gmail.com",
+    // While testing, Resend only delivers onboarding@resend.dev mail to the email of the Resend account owner.
+    // After verifying your domain in Resend, change this to e.g. "MABE Website <no-reply@your-domain>".
+    "CONTACT_FROM": "MABE Website <onboarding@resend.dev>"
+  }
+}
